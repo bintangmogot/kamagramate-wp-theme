@@ -210,3 +210,32 @@ function kmg_chat_url(string $raw, string $network = 'whatsapp'): string {
     }
     return $network === 'telegram' ? 'https://t.me/+' . $digits : 'https://wa.me/' . $digits;
 }
+
+/**
+ * High-contrast, email-client-safe status capsule for WooCommerce order emails.
+ */
+function kmg_email_capsule(string $label, string $tone = 'primary'): string {
+    $tones = [
+        'primary' => ['bg' => '#6b2bd9', 'dot' => '#e9d5ff', 'ring' => 'rgba(233,213,255,0.28)', 'shadow' => 'rgba(107,43,217,0.34)'],
+        'emerald' => ['bg' => '#15803d', 'dot' => '#86efac', 'ring' => 'rgba(134,239,172,0.30)', 'shadow' => 'rgba(21,128,61,0.34)'],
+        'crimson' => ['bg' => '#dc2626', 'dot' => '#fecaca', 'ring' => 'rgba(254,202,202,0.30)', 'shadow' => 'rgba(220,38,38,0.34)'],
+        'ink'     => ['bg' => '#22124f', 'dot' => '#c4b5fd', 'ring' => 'rgba(196,181,253,0.28)', 'shadow' => 'rgba(34,18,79,0.32)'],
+    ];
+    $t = $tones[$tone] ?? $tones['primary'];
+    return '<span style="display:inline-block;padding:7px 14px 7px 11px;border-radius:999px;background-color:' . $t['bg'] . ';color:#ffffff;font-family:\'Afacad\',-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,Helvetica,Arial,sans-serif;font-size:12px;font-weight:700;line-height:1;letter-spacing:0.08em;text-transform:uppercase;box-shadow:0 6px 14px -6px ' . $t['shadow'] . ';">'
+        . '<span style="display:inline-block;width:8px;height:8px;border-radius:999px;background-color:' . $t['dot'] . ';vertical-align:middle;margin-right:8px;margin-top:-1px;box-shadow:0 0 0 3px ' . $t['ring'] . ';">&nbsp;</span>'
+        . '<span style="vertical-align:middle;">' . esc_html($label) . '</span>'
+        . '</span>';
+}
+
+/**
+ * Top bar inside WooCommerce status email cards: prominent capsule on left, order reference on right.
+ */
+function kmg_email_status_header(string $label, string $tone, string $order_num): string {
+    return '<table width="100%" cellpadding="0" cellspacing="0" border="0" role="presentation" style="margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid #f1ecf9;">'
+        . '<tr>'
+        . '<td style="padding:0 8px 14px 0;vertical-align:middle;">' . kmg_email_capsule($label, $tone) . '</td>'
+        . '<td style="padding:0 0 14px 8px;text-align:right;vertical-align:middle;font-family:\'SFMono-Regular\',Consolas,\'Liberation Mono\',Menlo,monospace;font-size:12px;font-weight:700;letter-spacing:0.04em;color:#6b6580;">ORDER #' . esc_html($order_num) . '</td>'
+        . '</tr>'
+        . '</table>';
+}
