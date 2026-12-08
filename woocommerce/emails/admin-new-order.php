@@ -21,8 +21,8 @@ $method    = method_exists($order, 'get_payment_method_title') ? trim((string) $
             <table width="100%" cellpadding="0" cellspacing="0" border="0" role="presentation">
                 <tr>
                     <td style="padding:0;vertical-align:top;">
-                        <span style="display:inline-block;padding:4px 10px;border-radius:999px;background-color:#f3eefe;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#6b2bd9;">New Order</span>
-                        <strong style="display:block;margin-top:8px;font-size:19px;color:#22124f;"><?php echo esc_html($customer); ?></strong>
+                        <?php echo function_exists('kmg_email_capsule') ? kmg_email_capsule('New Order', 'primary') : ''; ?>
+                        <strong style="display:block;margin-top:11px;font-size:19px;color:#22124f;"><?php echo esc_html($customer); ?></strong>
                         <?php if ($method !== '') : ?>
                             <span style="display:block;margin-top:3px;font-size:14px;color:#6b6580;">Order #<?php echo esc_html($order_num); ?> &middot; <?php echo esc_html($method); ?></span>
                         <?php endif; ?>
