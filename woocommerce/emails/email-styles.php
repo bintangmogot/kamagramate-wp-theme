@@ -168,22 +168,21 @@ table.td tfoot tr:last-child td {
 }
 
 .kmg-bank-card {
-    background-color: <?php echo esc_attr($bg); ?>;
+    background-color: #ffffff;
     border: 1px solid <?php echo esc_attr($border); ?>;
-    border-top: 4px solid <?php echo esc_attr($primary); ?>;
-    border-radius: 14px;
-    margin: 20px 0 26px;
+    border-radius: 16px;
+    margin: 20px 0 28px;
     overflow: hidden;
 }
 
 .kmg-bank-warning {
-    background-color: #fefce8;
-    border: 1px solid #eab308;
+    background-color: <?php echo esc_attr($bg); ?>;
+    border: 1px solid <?php echo esc_attr($border); ?>;
     border-radius: 10px;
-    color: #854d0e;
-    font-size: 14px;
-    line-height: 1.5;
-    padding: 12px 16px;
+    color: <?php echo esc_attr($text); ?>;
+    font-size: 13px;
+    line-height: 1.55;
+    padding: 12px 14px;
 }
 
 #template_footer {
