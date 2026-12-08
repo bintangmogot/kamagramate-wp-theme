@@ -59,9 +59,9 @@ $ref_display   = $em('bank_reference_display', ['{order}' => $order_num]);
                 <table width="100%" cellpadding="0" cellspacing="0" border="0" role="presentation">
                     <tr>
                         <td style="padding:0;vertical-align:top;">
-                            <?php echo function_exists('kmg_email_capsule') ? kmg_email_capsule('Direct Bank Transfer', 'primary') : ''; ?>
+                            <span style="display:inline-block;padding:4px 10px;border-radius:999px;background-color:#f3eefe;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#6b2bd9;">Direct Bank Transfer</span>
                             <?php if ($bacs_bank !== '') : ?>
-                                <strong style="display:block;margin-top:11px;font-size:21px;line-height:1.2;color:#22124f;"><?php echo esc_html($bacs_bank); ?></strong>
+                                <strong style="display:block;margin-top:8px;font-size:21px;line-height:1.2;color:#22124f;"><?php echo esc_html($bacs_bank); ?></strong>
                             <?php endif; ?>
                             <?php if ($bacs_name !== '') : ?>
                                 <span style="display:block;margin-top:3px;font-size:14px;color:#6b6580;"><?php echo esc_html($lbl_name); ?>: <strong style="color:#2a2340;"><?php echo esc_html($bacs_name); ?></strong></span>
