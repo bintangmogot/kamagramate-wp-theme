@@ -8,7 +8,7 @@
  * whenever a default is added or changed, so the seeder runs once more on the next page load.
  */
 
-const KMG_CONTENT_SEED_VERSION = '20261208_steven_revisions_v1';
+const KMG_CONTENT_SEED_VERSION = '20261208_steven_revisions_v2';
 
 /** Default value of every Checkout & Emails field: field name => [ACF field key, value]. */
 function kmg_option_defaults(): array {
@@ -206,6 +206,42 @@ add_action('init', function () {
                         if (!empty($map_posts[0])) {
                             update_post_meta($front_id, "modules_{$idx}_background_image", (int) $map_posts[0]);
                             update_post_meta($front_id, "_modules_{$idx}_background_image", 'field_hero_bg');
+                        }
+                    }
+
+                    // Migrate any dash bullet lines ("- Title: Description") from Desc into the editable Hero Highlights repeater.
+                    $existing_hl = (int) get_post_meta($front_id, "modules_{$idx}_highlights", true);
+                    if ($existing_hl === 0) {
+                        $raw_desc = (string) get_post_meta($front_id, "modules_{$idx}_description", true);
+                        $intro_lines = [];
+                        $parsed_hl   = [];
+                        foreach (preg_split('/\r\n|\r|\n/', $raw_desc) as $raw_line) {
+                            $line = trim($raw_line);
+                            if ($line === '') {
+                                continue;
+                            }
+                            if (preg_match('/^[-*\x{2022}]\s+(.+)$/u', $line, $m)) {
+                                $item_text = trim($m[1]);
+                                if (strpos($item_text, ':') !== false) {
+                                    [$bt, $bd] = explode(':', $item_text, 2);
+                                    $parsed_hl[] = ['title' => trim($bt), 'description' => trim($bd)];
+                                } else {
+                                    $parsed_hl[] = ['title' => '', 'description' => $item_text];
+                                }
+                            } else {
+                                $intro_lines[] = $line;
+                            }
+                        }
+                        if ($parsed_hl) {
+                            update_post_meta($front_id, "modules_{$idx}_highlights", count($parsed_hl));
+                            update_post_meta($front_id, "_modules_{$idx}_highlights", 'field_kmg_hero_highlights');
+                            foreach ($parsed_hl as $r => $hl) {
+                                update_post_meta($front_id, "modules_{$idx}_highlights_{$r}_title", $hl['title']);
+                                update_post_meta($front_id, "_modules_{$idx}_highlights_{$r}_title", 'field_kmg_hero_hl_title');
+                                update_post_meta($front_id, "modules_{$idx}_highlights_{$r}_description", $hl['description']);
+                                update_post_meta($front_id, "_modules_{$idx}_highlights_{$r}_description", 'field_kmg_hero_hl_desc');
+                            }
+                            update_post_meta($front_id, "modules_{$idx}_description", implode("\n\n", $intro_lines));
                         }
                     }
                 }

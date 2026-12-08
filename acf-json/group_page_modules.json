@@ -347,7 +347,7 @@
                             "label": "Hero Highlights (Feature Boxes)",
                             "name": "highlights",
                             "type": "repeater",
-                            "instructions": "Optional feature boxes below the hero description. Leave empty to auto-format dash lines (- Title: Text) from Description.",
+                            "instructions": "Feature cards shown directly below the intro paragraph (above the button), e.g. 24-Hour Dispatch, 100% Plain Satchels, Built for Aussie Buyers.",
                             "required": 0,
                             "layout": "table",
                             "button_label": "Add Highlight Box",
