@@ -1,100 +1,83 @@
 <?php
 /**
  * Module: Review Grid
+ * Every visible heading/copy element comes from ACF; blank fields are hidden.
  */
 
-$tag = get_sub_field('tag') ?: "Customer Reviews";
+$tag     = trim((string) get_sub_field('tag'));
+$heading = trim((string) get_sub_field('heading'));
+$desc    = trim((string) get_sub_field('description'));
 
-$heading = get_sub_field('heading') ?: "What Australian Customers Say";
-
-$desc = get_sub_field('description') ?: "Real testimonials from Waklert Australia users across Australia.";
-
-// Fetch reviews from CPT
 $reviews = get_posts([
-    'post_type' => 'review',
+    'post_type'      => 'review',
+    'post_status'    => 'publish',
     'posts_per_page' => -1,
-    'orderby' => 'date',
-    'order' => 'DESC',
-    'meta_query' => array(
+    'orderby'        => 'date',
+    'order'          => 'DESC',
+    'meta_query'     => [
         'relation' => 'OR',
-        array(
-            'key'     => 'linked_product',
-            'compare' => 'NOT EXISTS'
-        ),
-        array(
-            'key'     => 'linked_product',
-            'value'   => '',
-            'compare' => '='
-        )
-    )
+        ['key' => 'linked_product', 'compare' => 'NOT EXISTS'],
+        ['key' => 'linked_product', 'value' => '', 'compare' => '='],
+    ],
 ]);
+
+if ($tag === '' && $heading === '' && $desc === '' && !$reviews) {
+    return;
+}
+
+$total = count($reviews);
+$stars = 0;
+foreach ($reviews as $r) {
+    $stars += (int) get_post_meta($r->ID, 'rating', true) ?: 5;
+}
+$average = $total ? round($stars / $total, 1) : 0;
 ?>
-<section class="section-padding bg-white">
-    <div class="container-custom max-w-5xl">
-        <div class="text-center mb-12">
-            <span class="inline-block bg-primary-soft text-primary-dark text-xs font-bold uppercase tracking-widest px-3 py-1.5 rounded-full mb-4">
-                <?= $tag ?>
-            </span>
-            <h1 class="font-heading text-4xl md:text-5xl font-bold text-ink mb-4">
-                <?= $heading ?>
-            </h1>
-            <p class="text-muted-foreground max-w-xl mx-auto">
-                <?= $desc ?>
-            </p>
+<section class="kmg-section bg-white">
+    <div class="kmg-container">
+        <?php kmg_section_head([
+            'eyebrow' => $tag,
+            'title'   => $heading,
+            'lead'    => $desc,
+        ]); ?>
 
-            <div class="flex items-center justify-center gap-3 mt-5">
-                <div class="flex gap-0.5 text-accent">
-                    <?php for($i=0; $i<5; $i++): ?>
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
-                    <?php endfor; ?>
-                </div>
-                <span class="font-heading font-bold text-2xl text-ink">4.9</span>
-                <span class="text-muted-foreground text-sm">
-                    <?= "(10+ verified reviews)" ?>
-                </span>
+        <?php if ($total > 0) : ?>
+            <div class="mb-10 flex items-center justify-center gap-3">
+                <?php echo kmg_rating_stars((float) $average, 'h-5 w-5'); ?>
+                <span class="font-heading text-2xl font-bold text-ink"><?php echo esc_html(number_format((float) $average, 1)); ?></span>
+                <span class="text-sm text-muted-foreground">(<?php echo esc_html((string) $total); ?>)</span>
             </div>
-        </div>
 
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-            <?php 
-            if($reviews):
-                foreach($reviews as $r):
-                    $post_id = is_object($r) ? $r->ID : $r;
-                    $title = get_the_title($post_id);
-                    $body = get_post_field('post_content', $post_id);
-                    $reviewer = get_field('name', $post_id) ?: (is_object($r) ? $r->post_title : get_the_title($post_id));
-                    $meta = get_field('reviewer_meta', $post_id) ?: "Verified Buyer";
-                    $rating_val = get_field('rating', $post_id) ?: 5;
-            ?>
-            <div class="bg-white border border-stone-200 rounded-xl p-6 hover:border-primary-soft hover:shadow-sm transition-all">
-                <div class="flex gap-0.5 mb-3 text-accent">
-                    <?php for($i=0; $i < $rating_val; $i++): ?>
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
-                    <?php endfor; ?>
-                </div>
-                <h4 class="font-heading font-bold text-ink text-sm mb-2"><?= $title ?></h4>
-                <p class="text-sm text-muted-foreground leading-relaxed mb-4">
-                    &ldquo;<?= $body ?>&rdquo;
-                </p>
-                <div class="flex items-center gap-3 pt-3 border-t border-stone-100">
-                    <div class="w-8 h-8 rounded-full bg-primary-softer flex items-center justify-center text-primary-dark font-bold text-xs flex-shrink-0">
-                        <?= substr($reviewer, 0, 1) ?>
-                    </div>
-                    <div>
-                        <p class="text-xs font-bold text-ink"><?= esc_html($reviewer) ?></p>
-                        <p class="text-[11px] text-muted-foreground">
-                            <?= esc_html($meta) ?>
-                            &bull; <span><?= get_the_date('M j, Y', $post_id) ?></span>
-                        </p>
-                    </div>
-                </div>
+            <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                <?php foreach ($reviews as $r) :
+                    $post_id    = is_object($r) ? $r->ID : (int) $r;
+                    $title      = get_the_title($post_id);
+                    $body       = trim(wp_strip_all_tags((string) get_post_field('post_content', $post_id)));
+                    $reviewer   = trim((string) get_field('name', $post_id)) ?: $title;
+                    $meta       = trim((string) get_field('reviewer_meta', $post_id));
+                    $rating_val = (int) (get_field('rating', $post_id) ?: 5);
+                    $date       = get_the_date('j F Y', $post_id);
+                    ?>
+                    <figure class="kmg-card flex flex-col">
+                        <div class="flex items-center justify-between gap-3">
+                            <?php echo kmg_stars($rating_val); ?>
+                            <?php if ($date !== '') : ?>
+                                <time datetime="<?php echo esc_attr(get_the_date('c', $post_id)); ?>" class="shrink-0 text-[14px] text-muted-foreground"><?php echo esc_html($date); ?></time>
+                            <?php endif; ?>
+                        </div>
+                        <p class="mt-5 font-heading text-xl font-bold text-ink"><?php echo esc_html($title); ?></p>
+                        <?php if ($body !== '') : ?>
+                            <blockquote class="mt-3 flex-1 text-[17px] leading-relaxed text-muted-foreground"><?php echo esc_html($body); ?></blockquote>
+                        <?php endif; ?>
+                        <figcaption class="mt-6 flex items-center gap-3 border-t border-border pt-5">
+                            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-soft font-heading text-sm font-bold uppercase text-primary"><?php echo esc_html(mb_substr($reviewer, 0, 1)); ?></span>
+                            <span>
+                                <span class="block text-[15px] font-semibold text-ink"><?php echo esc_html($reviewer); ?></span>
+                                <?php if ($meta !== '') : ?><span class="block text-[14px] text-muted-foreground"><?php echo esc_html($meta); ?></span><?php endif; ?>
+                            </span>
+                        </figcaption>
+                    </figure>
+                <?php endforeach; ?>
             </div>
-            <?php 
-                endforeach;
-            else:
-                echo "<p class='col-span-full text-center text-muted-foreground'>" . "No reviews found." . "</p>";
-            endif; 
-            ?>
-        </div>
+        <?php endif; ?>
     </div>
 </section>

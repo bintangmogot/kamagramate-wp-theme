@@ -4,11 +4,8 @@
  * Waklert Australia 2-tone Dashed & Patterned Theme
  */
 
-$title = get_sub_field('title') ?: "Sitemap";
-$subtitle = get_sub_field('subtitle');
-if (empty($subtitle) || strpos($subtitle, 'ModafinilMY') !== false) {
-    $subtitle = "Browse all main pages, armodafinil products, Australian delivery hubs, and support policies on Waklert Australia.";
-}
+$title    = trim((string) get_sub_field('title'));
+$subtitle = trim((string) get_sub_field('subtitle'));
 
 // Main Pages
 $main_links = [
@@ -72,13 +69,17 @@ $cities = get_posts([
             </span>
         </div>
 
-        <h1 class="mx-auto max-w-3xl font-heading text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold leading-tight tracking-normal text-ink">
-            <?= esc_html($title) ?>
-        </h1>
+        <?php if ($title !== '') : ?>
+            <h1 class="mx-auto max-w-3xl font-heading text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold leading-tight tracking-normal text-ink">
+                <?= esc_html($title) ?>
+            </h1>
+        <?php endif; ?>
 
-        <p class="mx-auto mt-4 max-w-2xl text-sm md:text-base leading-relaxed text-muted-foreground">
-            <?= esc_html($subtitle) ?>
-        </p>
+        <?php if ($subtitle !== '') : ?>
+            <p class="mx-auto mt-4 max-w-2xl text-sm md:text-base leading-relaxed text-muted-foreground">
+                <?= esc_html($subtitle) ?>
+            </p>
+        <?php endif; ?>
     </div>
 </header>
 

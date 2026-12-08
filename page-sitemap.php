@@ -6,8 +6,8 @@
 
 get_header();
 
-$sitemap_title = get_field('sitemap_title') ?: get_the_title();
-$sitemap_intro = get_field('sitemap_intro') ?: 'Browse the main pages, armodafinil products, Australian delivery hubs, and support information on this site.';
+$sitemap_title = trim((string) get_field('sitemap_title')) ?: get_the_title();
+$sitemap_intro = trim((string) get_field('sitemap_intro'));
 $custom_columns = get_field('sitemap_columns');
 
 $columns = [];
@@ -63,10 +63,9 @@ if (!$columns) {
             $product_links[] = ['title' => $product->get_name(), 'url' => $product->get_permalink()];
         }
     }
-    if (!$product_links) {
-        $product_links[] = ['title' => 'Shop All Products', 'url' => home_url('/shop/')];
+    if ($product_links) {
+        $columns[] = ['title' => 'Products', 'links' => $product_links];
     }
-    $columns[] = ['title' => 'Armodafinil Products', 'links' => $product_links];
 
     $columns[] = ['title' => 'Help & Support', 'links' => array_map(static fn($page) => [
         'title' => $page->post_title,
@@ -109,13 +108,17 @@ if ($delivery_links) {
                 </span>
             </div>
 
-            <h1 class="mx-auto max-w-3xl font-heading text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold leading-tight tracking-normal text-ink">
-                <?= esc_html($sitemap_title) ?>
-            </h1>
+            <?php if ($sitemap_title !== '') : ?>
+                <h1 class="mx-auto max-w-3xl font-heading text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold leading-tight tracking-normal text-ink">
+                    <?= esc_html($sitemap_title) ?>
+                </h1>
+            <?php endif; ?>
 
-            <p class="mx-auto mt-4 max-w-2xl text-sm md:text-base leading-relaxed text-muted-foreground">
-                <?= esc_html($sitemap_intro) ?>
-            </p>
+            <?php if ($sitemap_intro !== '') : ?>
+                <p class="mx-auto mt-4 max-w-2xl text-sm md:text-base leading-relaxed text-muted-foreground">
+                    <?= esc_html($sitemap_intro) ?>
+                </p>
+            <?php endif; ?>
         </div>
     </header>
 

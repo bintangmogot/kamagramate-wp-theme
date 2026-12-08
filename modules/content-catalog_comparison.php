@@ -149,19 +149,24 @@ $get_variations = static function ($product) {
                         </a>
                     <?php endif; ?>
 
+                    <?php $strength_val = $get_strength($product); ?>
                     <dl class="mt-4 divide-y divide-border border-y border-border text-sm">
+                        <?php if ($strength_val !== ''): ?>
                         <div class="flex items-center justify-between gap-4 py-3">
                             <dt class="font-semibold text-muted-foreground">Strength</dt>
-                            <dd class="text-right font-medium text-ink"><?= esc_html($get_strength($product) ?: 'Not listed') ?></dd>
+                            <dd class="text-right font-medium text-ink"><?= esc_html($strength_val) ?></dd>
                         </div>
+                        <?php endif; ?>
 
+                        <?php $product_price_html = waklert_get_product_card_price_html($product); ?>
+                        <?php if ($product_price_html): ?>
                         <div class="py-3">
                             <dt class="font-semibold text-muted-foreground">Price</dt>
                             <dd class="mt-1 max-w-full break-words font-semibold text-ink [&_.price]:whitespace-normal">
-                                <?php $product_price_html = waklert_get_product_card_price_html($product); ?>
-                                <?= $product_price_html ? wp_kses_post($product_price_html) : 'Price unavailable' ?>
+                                <?= wp_kses_post($product_price_html) ?>
                             </dd>
                         </div>
+                        <?php endif; ?>
 
                         <div class="flex items-center justify-between gap-4 py-3">
                             <dt class="font-semibold text-muted-foreground">Availability</dt>
