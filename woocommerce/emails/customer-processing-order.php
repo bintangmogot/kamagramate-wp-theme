@@ -2,8 +2,6 @@
 /**
  * Customer Processing Order Email (Payment Confirmed)
  *
- * Editable copy lives in WP Admin -> Theme Settings -> Checkout & Emails -> Order Emails.
- *
  * @package WooCommerce\Templates\Emails
  * @version 9.8.0
  */
@@ -22,9 +20,16 @@ $intro      = function_exists('kmg_option_text')
     : '';
 ?>
 
-<?php if ($intro !== '') : ?>
-    <p style="margin:0 0 20px;font-size:16px;line-height:1.6;color:#2a2340;"><?php echo esc_html($intro); ?></p>
-<?php endif; ?>
+<table width="100%" cellpadding="0" cellspacing="0" border="0" role="presentation" style="background-color:#ffffff;border:1px solid #e9e4f3;border-radius:16px;margin:0 0 24px;">
+    <tr>
+        <td style="padding:20px 22px;">
+            <span style="display:inline-block;padding:4px 10px;border-radius:999px;background-color:#f3eefe;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#6b2bd9;">Payment Confirmed</span>
+            <?php if ($intro !== '') : ?>
+                <p style="margin:12px 0 0;font-size:15px;line-height:1.6;color:#2a2340;"><?php echo esc_html($intro); ?></p>
+            <?php endif; ?>
+        </td>
+    </tr>
+</table>
 
 <?php
 do_action('woocommerce_email_order_details', $order, $sent_to_admin, $plain_text, $email);
