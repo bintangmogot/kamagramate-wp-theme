@@ -35,7 +35,7 @@ $label_in      = waklert_get_product_presentation_option('card_in_stock_label');
 $label_out     = waklert_get_product_presentation_option('card_out_of_stock_label');
 $label_cta     = waklert_get_product_presentation_option('card_cta_label');
 $label_unit    = waklert_get_product_presentation_option('card_pack_unit_label');
-$label_no_rev  = waklert_get_product_presentation_option('product_no_reviews_text', 'Be the first to review');
+$label_no_rev  = waklert_get_product_presentation_option('product_no_reviews_text');
 
 $pills = [];
 if ($product->is_type('variable')) {
@@ -97,6 +97,7 @@ $first_price = $pills ? $pills[0]['price'] : $product->get_price_html();
         <?php endif; ?>
 
         <p class="dynamic-price mt-4 font-heading text-[1.875rem] font-bold leading-none text-ink [&_del]:mr-2 [&_del]:text-base [&_del]:font-medium [&_del]:text-muted-foreground [&_ins]:no-underline"><?php echo wp_kses_post($first_price); ?></p>
+        <?php if ($rev_count > 0 || $label_no_rev !== '') : ?>
         <a href="<?php echo esc_url($link . '#product-reviews'); ?>" class="mx-auto mt-2 inline-flex flex-wrap items-center justify-center gap-1.5 text-[14px] font-semibold text-muted-foreground transition-colors hover:text-primary" data-testid="product-card-reviews">
             <?php echo kmg_rating_stars($rev_count > 0 && $rev_avg !== null ? (float) $rev_avg : 0.0, 'h-4 w-4'); ?>
             <?php if ($rev_count > 0 && $rev_avg !== null) : ?>
@@ -106,6 +107,7 @@ $first_price = $pills ? $pills[0]['price'] : $product->get_price_html();
                 <span class="underline underline-offset-2"><?php echo esc_html($label_no_rev); ?></span>
             <?php endif; ?>
         </a>
+        <?php endif; ?>
 
         <div class="mt-auto pt-4">
             <?php if ($in_stock) : ?>

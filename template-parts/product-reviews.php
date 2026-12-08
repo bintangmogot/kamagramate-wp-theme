@@ -62,16 +62,18 @@ if ($average_rating !== null) {
 }
 
 $heading_tpl = function_exists('waklert_get_product_presentation_option')
-    ? waklert_get_product_presentation_option('product_reviews_heading', 'Customer reviews for {product}')
-    : 'Customer reviews for {product}';
-$section_heading = str_replace('{product}', $product_name, $heading_tpl);
+    ? waklert_get_product_presentation_option('product_reviews_heading')
+    : '';
+$section_heading = $heading_tpl !== '' ? str_replace('{product}', $product_name, $heading_tpl) : '';
 ?>
 
 <section id="product-reviews" class="kmg-section scroll-mt-24 border-t border-border bg-primary-softer" data-testid="section-reviews">
     <div class="kmg-container">
-        <header class="kmg-head kmg-head-center">
-            <h2 class="kmg-h2"><?php echo esc_html($section_heading); ?></h2>
-        </header>
+        <?php if ($section_heading !== '') : ?>
+            <header class="kmg-head kmg-head-center">
+                <h2 class="kmg-h2"><?php echo esc_html($section_heading); ?></h2>
+            </header>
+        <?php endif; ?>
 
         <?php if ($review_count > 0 && $rating_count > 0 && $average_rating !== null) : ?>
             <div class="kmg-card mb-10 flex flex-col gap-8 md:flex-row md:items-center md:gap-14">

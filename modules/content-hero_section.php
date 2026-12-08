@@ -58,12 +58,19 @@ if ($description !== '') {
 }
 
 $cover    = get_sub_field('image_fit') === 'cover';
-$img_html = kmg_image(get_sub_field('background_image'), 'full', [
+$img_attr = [
     'class'         => $cover ? 'h-full w-full object-cover' : 'h-full w-full object-contain drop-shadow-[0_24px_40px_rgba(34,18,79,0.25)]',
     'loading'       => 'eager',
     'fetchpriority' => 'high',
     'alt'           => $heading,
-]);
+];
+$img_html = kmg_image(get_sub_field('background_image'), 'full', $img_attr);
+if ($img_html === '' && is_front_page()) {
+    $fallback_map = get_stylesheet_directory() . '/assets/images/australia-flag-map.svg';
+    if (file_exists($fallback_map)) {
+        $img_html = kmg_image(get_stylesheet_directory_uri() . '/assets/images/australia-flag-map.svg', 'full', $img_attr);
+    }
+}
 ?>
 <section data-testid="hero-section" class="relative overflow-hidden bg-[linear-gradient(180deg,var(--color-primary-soft)_0%,var(--color-primary-softer)_60%,#fff_100%)]">
     <div class="kmg-container grid items-center gap-10 py-14 md:grid-cols-12 md:py-20 lg:gap-12 lg:py-24">
