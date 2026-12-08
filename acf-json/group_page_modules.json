@@ -282,67 +282,6 @@
                             "placeholder": ""
                         },
                         {
-                            "key": "field_hero_stats",
-                            "label": "Hero Stats",
-                            "name": "stats",
-                            "aria-label": "",
-                            "type": "repeater",
-                            "instructions": "The 3 stats boxes at the bottom of the hero section.",
-                            "required": 0,
-                            "conditional_logic": 0,
-                            "wrapper": {
-                                "width": "",
-                                "class": "",
-                                "id": ""
-                            },
-                            "layout": "table",
-                            "pagination": 0,
-                            "min": 0,
-                            "max": 3,
-                            "collapsed": "",
-                            "button_label": "Add Stat",
-                            "rows_per_page": 20,
-                            "sub_fields": [
-                                {
-                                    "key": "field_hero_stat_value",
-                                    "label": "Value (e.g. 2,000+)",
-                                    "name": "value",
-                                    "type": "text",
-                                    "required": 1
-                                },
-                                {
-                                    "key": "field_hero_stat_label_en",
-                                    "label": "Label",
-                                    "name": "label",
-                                    "type": "text",
-                                    "required": 1
-                                }
-                            ]
-                        },
-                        {
-                            "key": "field_kmg_hero_fit",
-                            "label": "Image Fit",
-                            "name": "image_fit",
-                            "type": "select",
-                            "instructions": "",
-                            "required": 0,
-                            "conditional_logic": 0,
-                            "wrapper": {
-                                "width": "",
-                                "class": "",
-                                "id": ""
-                            },
-                            "choices": {
-                                "contain": "Show whole image (illustrations, product shots)",
-                                "cover": "Fill the frame (photos)"
-                            },
-                            "default_value": "contain",
-                            "return_format": "value",
-                            "ui": 0,
-                            "multiple": 0,
-                            "allow_null": 0
-                        },
-                        {
                             "key": "field_kmg_hero_highlights",
                             "label": "Hero Highlights (Feature Boxes)",
                             "name": "highlights",

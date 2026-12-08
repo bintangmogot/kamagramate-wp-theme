@@ -2,8 +2,7 @@
 /**
  * Module: hero_section
  * Fields: location_text, heading, subtitle, description, highlights (title, description),
- * background_image, image_fit (contain | cover), primary_button_text/link,
- * secondary_button_text/link, stats (value, label).
+ * background_image, primary_button_text/link, secondary_button_text/link.
  * Layout follows modafinilaustraliadirect.com: left-aligned copy, image on the right.
  */
 
@@ -15,9 +14,6 @@ $primary_btn    = trim((string) get_sub_field('primary_button_text'));
 $primary_link   = trim((string) get_sub_field('primary_button_link'));
 $secondary_btn  = trim((string) get_sub_field('secondary_button_text'));
 $secondary_link = trim((string) get_sub_field('secondary_button_link'));
-$stats          = array_filter((array) get_sub_field('stats'), static function ($row) {
-    return trim((string) ($row['value'] ?? '')) !== '';
-});
 if ($heading === '') {
     return;
 }
@@ -57,9 +53,8 @@ if ($description !== '') {
     }
 }
 
-$cover    = get_sub_field('image_fit') === 'cover';
 $img_attr = [
-    'class'         => $cover ? 'h-full w-full object-cover' : 'h-full w-full object-contain drop-shadow-[0_24px_40px_rgba(34,18,79,0.25)]',
+    'class'         => 'h-full w-full object-contain drop-shadow-[0_24px_40px_rgba(34,18,79,0.25)]',
     'loading'       => 'eager',
     'fetchpriority' => 'high',
     'alt'           => $heading,
@@ -116,25 +111,11 @@ if ($img_html === '' && is_front_page()) {
                     <?php kmg_button($secondary_btn, $secondary_link, 'outline', '', false); ?>
                 </div>
             <?php endif; ?>
-
-            <?php if ($stats) : ?>
-                <dl class="mt-12 flex max-w-2xl flex-wrap gap-3">
-                    <?php foreach ($stats as $stat) : ?>
-                        <div class="min-w-[10rem] flex-1 rounded-2xl bg-white px-5 py-4 text-center shadow-[0_10px_30px_-18px_rgba(34,18,79,0.35)]">
-                            <dt class="sr-only"><?php echo esc_html($stat['label'] ?? ''); ?></dt>
-                            <dd class="whitespace-nowrap font-heading text-[1.75rem] font-bold leading-none text-ink sm:text-[1.875rem]"><?php echo esc_html($stat['value']); ?></dd>
-                            <?php if (!empty($stat['label'])) : ?>
-                                <dd class="mt-1.5 text-[15px] leading-snug text-muted-foreground sm:text-[16px]"><?php echo esc_html($stat['label']); ?></dd>
-                            <?php endif; ?>
-                        </div>
-                    <?php endforeach; ?>
-                </dl>
-            <?php endif; ?>
         </div>
 
         <?php if ($img_html) : ?>
             <div class="hidden md:col-span-5 md:block">
-                <div class="relative mx-auto aspect-square max-w-[20rem] md:max-w-[26rem] lg:max-w-[34rem] <?php echo $cover ? 'overflow-hidden rounded-[2rem]' : ''; ?>">
+                <div class="relative mx-auto aspect-square max-w-[20rem] md:max-w-[26rem] lg:max-w-[34rem]">
                     <?php echo $img_html; ?>
                 </div>
             </div>
