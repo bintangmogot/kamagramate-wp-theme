@@ -13,6 +13,9 @@ if (have_rows('modules')) {
     while (have_rows('modules')) {
         the_row();
         $layout = get_row_layout();
+        if (!kmg_should_render_module($layout)) {
+            continue;
+        }
         get_template_part('modules/content', $layout);
     }
 } else {

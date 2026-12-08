@@ -36,6 +36,9 @@ $product_id = $product->get_id();
 $summary = '';
 $description = '';
 foreach ((array) get_field('modules', $product_id) as $module) {
+    if (!empty($module['hide_module'])) {
+        continue;
+    }
     $layout = $module['acf_fc_layout'] ?? '';
     if ($layout === 'product_summary' && $summary === '') {
         $summary = (string) ($module['content'] ?? '');
@@ -304,10 +307,14 @@ $no_reviews_text = $opt('product_no_reviews_text');
 if (have_rows('modules', $product_id)) {
     while (have_rows('modules', $product_id)) {
         the_row();
-        if (in_array(get_row_layout(), ['product_summary', 'product_description', 'reviews', 'reviews_carousel'], true)) {
+        $layout = get_row_layout();
+        if (in_array($layout, ['product_summary', 'product_description', 'reviews', 'reviews_carousel'], true)) {
             continue;
         }
-        get_template_part('modules/content', get_row_layout());
+        if (!kmg_should_render_module($layout)) {
+            continue;
+        }
+        get_template_part('modules/content', $layout);
     }
 }
 
@@ -355,7 +362,10 @@ document.addEventListener('DOMContentLoaded', function () {
     let selected = form.querySelector('.variation-row-btn.active-row') || rows[0];
     let price = selected ? parseFloat(selected.dataset.price) : 0;
     let quantity = 1;
-    const money = (n) => '$' + n.toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const money = (n) => {
+        const whole = Math.abs(n - Math.round(n)) < 0.005;
+        return '$' + n.toLocaleString('en-AU', { minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: whole ? 0 : 2 });
+    };
 
     function render() {
         const total = money(price * quantity);

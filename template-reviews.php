@@ -11,7 +11,11 @@ if (have_rows('modules')) {
     echo '<main id="main">';
     while (have_rows('modules')) {
         the_row();
-        get_template_part('modules/content', get_row_layout());
+        $layout = get_row_layout();
+        if (!kmg_should_render_module($layout)) {
+            continue;
+        }
+        get_template_part('modules/content', $layout);
     }
     echo '</main>';
     get_footer();

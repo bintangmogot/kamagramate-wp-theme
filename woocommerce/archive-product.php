@@ -18,11 +18,15 @@ $shop_page_id = wc_get_page_id('shop');
 if (is_shop() && have_rows('modules', $shop_page_id)) {
     while (have_rows('modules', $shop_page_id)) {
         the_row();
+        $layout = get_row_layout();
         // Guide, comparison and SEO copy are kept on the Shop page record but not shown on the grid page.
-        if (in_array(get_row_layout(), ['product_guide', 'catalog_comparison', 'comparison', 'seo_text'], true)) {
+        if (in_array($layout, ['product_guide', 'catalog_comparison', 'comparison', 'seo_text'], true)) {
             continue;
         }
-        get_template_part('modules/content', get_row_layout());
+        if (!kmg_should_render_module($layout)) {
+            continue;
+        }
+        get_template_part('modules/content', $layout);
     }
 } else {
     $term        = get_queried_object();

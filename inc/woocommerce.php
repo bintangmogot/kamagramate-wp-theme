@@ -240,4 +240,15 @@ add_filter('woocommerce_bacs_instructions', function($instructions, $order) {
     return str_replace('Malaysian Post', 'Australian Post', $instructions);
 }, 99, 2);
 
+// Suppress duplicate default WooCommerce BACS bank table in customer emails (rendered cleanly by woocommerce/emails/customer-on-hold-order.php from Theme Settings).
+add_action('woocommerce_email_before_order_table', function($order, $sent_to_admin, $plain_text, $email) {
+    if ($sent_to_admin || $plain_text || !class_exists('WC_Payment_Gateways')) {
+        return;
+    }
+    $gateways = WC()->payment_gateways ? WC()->payment_gateways->payment_gateways() : [];
+    if (!empty($gateways['bacs'])) {
+        remove_action('woocommerce_email_before_order_table', [$gateways['bacs'], 'email_instructions'], 10);
+    }
+}, 1, 4);
+
 require_once __DIR__ . '/cart-shipping-insurance.php';
