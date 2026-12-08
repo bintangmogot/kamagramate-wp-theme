@@ -119,8 +119,7 @@ $get_variations = static function ($product) {
                 <article class="flex h-full w-[86%] max-w-sm shrink-0 snap-start flex-col rounded-2xl border border-border bg-card p-5 shadow-card md:w-auto md:max-w-none md:shrink md:p-6">
                     <?php
                     $review_summary = waklert_get_product_review_summary($product->get_id());
-                    $unit_price = waklert_get_product_unit_price($product);
-                    $no_reviews_text = waklert_get_product_presentation_option('product_no_reviews_text', 'No reviews yet');
+                    $no_reviews_text = waklert_get_product_presentation_option('product_no_reviews_text');
                     $short_description = trim($product->get_short_description());
                     ?>
                     <a href="<?= esc_url(get_permalink($product->get_id())) ?>" class="mb-5 flex min-h-40 items-center justify-center overflow-hidden rounded-xl bg-white p-4" aria-label="View <?= esc_attr($product->get_name()) ?>">
@@ -138,7 +137,7 @@ $get_variations = static function ($product) {
                         </div>
                     <?php endif; ?>
 
-                    <?php if (apply_filters('waklert_show_product_card_reviews', true)): ?>
+                    <?php if (apply_filters('waklert_show_product_card_reviews', true) && ($review_summary['review_count'] > 0 || $no_reviews_text !== '')): ?>
                         <a href="<?= esc_url(get_permalink($product->get_id()) . '#product-reviews') ?>" class="mt-2 inline-flex w-fit items-center gap-1.5 text-xs font-semibold text-muted-foreground transition-colors hover:text-primary" aria-label="<?= esc_attr($review_summary['review_count'] > 0 ? sprintf('Read %d product reviews', $review_summary['review_count']) : $no_reviews_text) ?>">
                             <?= kmg_rating_stars($review_summary['review_count'] > 0 && $review_summary['average_rating'] !== null ? (float) $review_summary['average_rating'] : 0.0, 'h-3.5 w-3.5') ?>
                             <?php if ($review_summary['review_count'] > 0 && $review_summary['average_rating'] !== null): ?>

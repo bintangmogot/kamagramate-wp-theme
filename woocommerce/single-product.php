@@ -117,7 +117,7 @@ $initial_price = $variations
 $review_summary  = waklert_get_product_review_summary($product_id);
 $review_count    = (int) ($review_summary['review_count'] ?? 0);
 $review_average  = $review_summary['average_rating'] ?? null;
-$no_reviews_text = $opt('product_no_reviews_text', 'Be the first to review');
+$no_reviews_text = $opt('product_no_reviews_text');
 ?>
 <main id="main">
 <section class="border-b border-border">
@@ -153,6 +153,7 @@ $no_reviews_text = $opt('product_no_reviews_text', 'Be the first to review');
                 <p class="mt-3 text-[20.7px] text-muted-foreground"><?php echo esc_html($ingredient); ?></p>
             <?php endif; ?>
 
+            <?php if ($review_count > 0 || $no_reviews_text !== '') : ?>
             <div class="mt-5" data-testid="product-top-reviews">
                 <a href="#product-reviews" class="inline-flex flex-wrap items-center gap-2.5 rounded-full border border-border bg-primary-softer px-4 py-2 text-[16px] font-semibold text-ink transition-colors hover:border-primary hover:text-primary" aria-label="<?php echo esc_attr($review_count > 0 && $review_average !== null ? sprintf('Rated %s out of 5 based on %d customer reviews. Jump to customer reviews.', number_format((float) $review_average, 1), $review_count) : 'Jump to customer reviews.'); ?>">
                     <?php echo kmg_rating_stars($review_count > 0 && $review_average !== null ? (float) $review_average : 0.0, 'h-5 w-5'); ?>
@@ -165,6 +166,7 @@ $no_reviews_text = $opt('product_no_reviews_text', 'Be the first to review');
                     <?php endif; ?>
                 </a>
             </div>
+            <?php endif; ?>
 
             <?php if (trim(wp_strip_all_tags($summary)) !== '') : ?>
                 <div class="prose mt-8 max-w-none text-[18px] text-muted-foreground" data-testid="text-product-description"><?php echo wp_kses_post($summary); ?></div>
