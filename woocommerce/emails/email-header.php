@@ -57,6 +57,38 @@ $tagline = function_exists('kmg_option_text') ? trim(kmg_option_text('email_head
                             </table>
                         </td>
                     </tr>
+                    <?php
+                    $kmg_banner = !empty($GLOBALS['kmg_email_banner']) && is_array($GLOBALS['kmg_email_banner'])
+                        ? $GLOBALS['kmg_email_banner']
+                        : null;
+                    $GLOBALS['kmg_email_banner'] = null;
+                    if ($kmg_banner && !empty($kmg_banner['title'])) :
+                        $tones = [
+                            'purple'  => ['bg' => '#f3eefe', 'border' => '#e9e4f3', 'title' => '#22124f', 'sub' => '#5420b0', 'meta' => '#6b2bd9'],
+                            'emerald' => ['bg' => '#ecfdf3', 'border' => '#bbf7d0', 'title' => '#166534', 'sub' => '#15803d', 'meta' => '#166534'],
+                            'red'     => ['bg' => '#fef2f2', 'border' => '#fecaca', 'title' => '#991b1b', 'sub' => '#7f1d1d', 'meta' => '#991b1b'],
+                            'slate'   => ['bg' => '#f4f2fa', 'border' => '#e4ddf3', 'title' => '#22124f', 'sub' => '#4c4466', 'meta' => '#5420b0'],
+                        ];
+                        $t = $tones[$kmg_banner['tone'] ?? 'purple'] ?? $tones['purple'];
+                        ?>
+                    <tr>
+                        <td align="center" valign="top" style="background-color:<?php echo esc_attr($t['bg']); ?>;border-bottom:1px solid <?php echo esc_attr($t['border']); ?>;padding:18px 36px;">
+                            <table width="100%" cellpadding="0" cellspacing="0" border="0" role="presentation">
+                                <tr>
+                                    <td style="padding:0;vertical-align:middle;text-align:left;">
+                                        <span style="display:block;font-family:'Afacad',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:18px;font-weight:700;line-height:1.25;color:<?php echo esc_attr($t['title']); ?>;"><?php echo esc_html($kmg_banner['title']); ?></span>
+                                        <?php if (!empty($kmg_banner['subtitle'])) : ?>
+                                            <span style="display:block;margin-top:2px;font-family:'Afacad',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:1.4;color:<?php echo esc_attr($t['sub']); ?>;"><?php echo esc_html($kmg_banner['subtitle']); ?></span>
+                                        <?php endif; ?>
+                                    </td>
+                                    <?php if (!empty($kmg_banner['meta'])) : ?>
+                                        <td style="padding:0 0 0 12px;text-align:right;vertical-align:middle;white-space:nowrap;font-family:'Afacad',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:13px;font-weight:700;color:<?php echo esc_attr($t['meta']); ?>;"><?php echo esc_html($kmg_banner['meta']); ?></td>
+                                    <?php endif; ?>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                    <?php endif; ?>
                     <tr>
                         <td align="center" valign="top">
                             <table border="0" cellpadding="0" cellspacing="0" width="100%" id="template_body" role="presentation">
