@@ -3,7 +3,7 @@
  * Module: comparison
  * Fields: tag, heading, description, column labels (col_feature_label,
  * col_1_label, col_1_badge, col_2_label, col_3_label), footnote,
- * rows (feature, modafinil, coffee, energy). Column 1 is highlighted.
+ * rows (feature, modafinil, coffee, energy). Far-left Feature column is highlighted in primary purple.
  */
 
 $rows = [];
@@ -28,7 +28,18 @@ $labels = [
 ];
 $badge    = trim((string) get_sub_field('col_1_badge'));
 $footnote = trim((string) get_sub_field('footnote'));
-$has_col  = [true, true, $labels[2] !== '' || array_filter(array_column($rows, 2)), $labels[3] !== '' || array_filter(array_column($rows, 3))];
+$has_col  = [
+    true,
+    $labels[1] !== '' || (bool) array_filter(array_column($rows, 1)),
+    $labels[2] !== '' || (bool) array_filter(array_column($rows, 2)),
+    $labels[3] !== '' || (bool) array_filter(array_column($rows, 3)),
+];
+$data_cols = array_values(array_filter([1, 2, 3], static function ($c) use ($has_col) {
+    return !empty($has_col[$c]);
+}));
+$show_thead = $labels[0] !== '' || $badge !== '' || (bool) array_filter(array_map(static function ($c) use ($labels) {
+    return $labels[$c] ?? '';
+}, $data_cols));
 ?>
 <section class="kmg-section" data-testid="comparison">
     <div class="kmg-container">
@@ -38,32 +49,42 @@ $has_col  = [true, true, $labels[2] !== '' || array_filter(array_column($rows, 2
             'lead'    => get_sub_field('description'),
         ]); ?>
 
-        <div class="-mx-5 overflow-x-auto px-5 md:mx-0 md:px-0">
-            <table class="w-full min-w-[640px] border-separate border-spacing-0 text-left">
-                <thead>
-                    <tr>
-                        <th scope="col" class="w-[34%] pb-6 pr-6 align-bottom text-[13px] font-semibold uppercase tracking-[0.14em] text-muted-foreground"><?php echo esc_html($labels[0]); ?></th>
-                        <th scope="col" class="w-[26%] rounded-t-3xl bg-primary px-6 pb-6 pt-7 text-center align-bottom text-white">
-                            <?php if ($badge !== '') : ?><span class="mb-2 block text-[12px] font-semibold uppercase tracking-[0.14em] text-white/70"><?php echo esc_html($badge); ?></span><?php endif; ?>
-                            <span class="font-heading text-xl font-bold text-white"><?php echo esc_html($labels[1]); ?></span>
-                        </th>
-                        <?php foreach ([2, 3] as $c) : if (!$has_col[$c]) { continue; } ?>
-                            <th scope="col" class="px-6 pb-6 text-center align-bottom font-heading text-lg font-bold text-ink"><?php echo esc_html($labels[$c]); ?></th>
+        <div class="overflow-hidden rounded-3xl border border-border bg-white shadow-[0_14px_32px_-24px_rgba(34,18,79,0.28)]">
+            <div class="overflow-x-auto">
+                <table class="w-full min-w-[680px] border-separate border-spacing-0 text-left">
+                    <?php if ($show_thead) : ?>
+                        <thead>
+                            <tr>
+                                <th scope="col" class="w-[26%] bg-primary px-6 py-6 text-left align-bottom font-heading text-lg font-bold tracking-wide text-white">
+                                    <?php echo esc_html($labels[0]); ?>
+                                </th>
+                                <?php foreach ($data_cols as $c) : ?>
+                                    <th scope="col" class="border-l border-border bg-primary-softer px-6 py-6 text-center align-bottom font-heading text-lg font-bold text-ink">
+                                        <?php if ($c === 1 && $badge !== '') : ?>
+                                            <span class="mb-2 inline-flex rounded-full bg-primary-soft px-3 py-0.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-primary"><?php echo esc_html($badge); ?></span>
+                                        <?php endif; ?>
+                                        <span class="block leading-snug text-ink"><?php echo esc_html($labels[$c]); ?></span>
+                                    </th>
+                                <?php endforeach; ?>
+                            </tr>
+                        </thead>
+                    <?php endif; ?>
+                    <tbody class="text-[16px]">
+                        <?php foreach ($rows as $i => $row) : $even = ($i % 2) === 1; ?>
+                            <tr class="<?php echo $even ? 'bg-primary-softer/55' : 'bg-white'; ?>">
+                                <th scope="row" class="border-t border-white/15 bg-primary px-6 py-5 text-left font-heading text-[17px] font-bold text-white">
+                                    <?php echo esc_html($row[0]); ?>
+                                </th>
+                                <?php foreach ($data_cols as $c) : ?>
+                                    <td class="border-l border-t border-border px-6 py-5 text-center leading-relaxed <?php echo $c === 1 ? 'font-semibold text-ink' : 'text-muted-foreground'; ?>">
+                                        <?php echo esc_html($row[$c]); ?>
+                                    </td>
+                                <?php endforeach; ?>
+                            </tr>
                         <?php endforeach; ?>
-                    </tr>
-                </thead>
-                <tbody class="text-[16px]">
-                    <?php foreach ($rows as $i => $row) : $last = $i === count($rows) - 1; ?>
-                        <tr>
-                            <th scope="row" class="border-t border-border py-6 pr-6 font-semibold text-ink"><?php echo esc_html($row[0]); ?></th>
-                            <td class="<?php echo $last ? 'rounded-b-3xl ' : ''; ?>border-t border-white/15 bg-primary px-6 py-6 text-center font-semibold text-white"><?php echo esc_html($row[1]); ?></td>
-                            <?php foreach ([2, 3] as $c) : if (!$has_col[$c]) { continue; } ?>
-                                <td class="border-t border-border px-6 py-6 text-center text-muted-foreground"><?php echo esc_html($row[$c]); ?></td>
-                            <?php endforeach; ?>
-                        </tr>
-                    <?php endforeach; ?>
-                </tbody>
-            </table>
+                    </tbody>
+                </table>
+            </div>
         </div>
 
         <?php if ($footnote !== '') : ?>

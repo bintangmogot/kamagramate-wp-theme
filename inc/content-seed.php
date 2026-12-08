@@ -8,7 +8,7 @@
  * whenever a default is added or changed, so the seeder runs once more on the next page load.
  */
 
-const KMG_CONTENT_SEED_VERSION = '20261107_checkout_emails_v1';
+const KMG_CONTENT_SEED_VERSION = '20261208_steven_revisions_v1';
 
 /** Default value of every Checkout & Emails field: field name => [ACF field key, value]. */
 function kmg_option_defaults(): array {
@@ -68,6 +68,8 @@ function kmg_option_defaults(): array {
         "thankyou_shipping_badge" => ["field_kmg_co_thankyou_shipping_badge", "AusPost Express"],
         "thankyou_shop_button" => ["field_kmg_co_thankyou_shop_button", "Return to Shop Homepage"],
         "thankyou_shop_url" => ["field_kmg_co_thankyou_shop_url", "/"],
+        "product_no_reviews_text" => ["field_waklert_product_no_reviews_text", "Be the first to review"],
+        "product_reviews_heading" => ["field_kmg_pdp_rev_h", "Customer reviews for {product}"],
     ];
 }
 
@@ -115,25 +117,33 @@ function kmg_resolve_link(string $url): string {
 }
 
 /**
- * Load the Theme Settings field group from acf-json into the database copy, when the site has one,
- * so the new Checkout & Emails tab shows up without a manual ACF sync. Field names are unchanged,
- * so saved values are kept. Runs once per version.
+ * Sync Theme Settings, Page Modules, and Product Presentation field groups from acf-json into any
+ * existing DB copies so updated fields and labels appear in WP Admin without a manual ACF sync.
+ * Field names are unchanged, so saved values are kept. Runs once per version.
  */
 add_action('acf/init', function () {
     if (get_option('kmg_theme_settings_json_ver') === KMG_CONTENT_SEED_VERSION || !function_exists('acf_import_field_group')) {
         return;
     }
-    $json_path = get_stylesheet_directory() . '/acf-json/group_theme_settings.json';
-    $json_data = file_exists($json_path) ? json_decode((string) file_get_contents($json_path), true) : null;
-    if (is_array($json_data) && !empty($json_data['key'])) {
-        $acf_posts = get_posts([
-            'post_type'      => 'acf-field-group',
-            'posts_per_page' => -1,
-            'post_status'    => 'any',
-        ]);
+    $acf_posts = get_posts([
+        'post_type'      => 'acf-field-group',
+        'posts_per_page' => -1,
+        'post_status'    => 'any',
+    ]);
+    $groups_to_sync = [
+        'group_theme_settings',
+        'group_page_modules',
+        'group_waklert_product_presentation_settings',
+    ];
+    foreach ($groups_to_sync as $group_key) {
+        $json_path = get_stylesheet_directory() . '/acf-json/' . $group_key . '.json';
+        $json_data = file_exists($json_path) ? json_decode((string) file_get_contents($json_path), true) : null;
+        if (!is_array($json_data) || empty($json_data['key'])) {
+            continue;
+        }
         $first_matched = false;
         foreach ($acf_posts as $p) {
-            if ($p->post_name !== 'group_theme_settings' && $p->post_excerpt !== 'group_theme_settings') {
+            if ($p->post_name !== $group_key && $p->post_excerpt !== $group_key) {
                 continue;
             }
             if (!$first_matched) {
@@ -148,7 +158,7 @@ add_action('acf/init', function () {
     update_option('kmg_theme_settings_json_ver', KMG_CONTENT_SEED_VERSION);
 }, 22);
 
-/** Fill the empty Checkout & Emails fields once per seed version. Written content is never touched. */
+/** Fill empty Theme Settings and Homepage module fields once per seed version. Written content is never touched. */
 add_action('init', function () {
     if (defined('KMG_SKIP_CONTENT_SEED') && KMG_SKIP_CONTENT_SEED) {
         return;
@@ -162,6 +172,57 @@ add_action('init', function () {
             update_option('_options_' . $name, $field_key);
         }
     }
+
+    // Restore empty homepage Hero map image and empty Comparison table column headings.
+    $front_id = (int) get_option('page_on_front');
+    if ($front_id > 0) {
+        $layouts = get_post_meta($front_id, 'modules', true);
+        if (is_array($layouts)) {
+            foreach ($layouts as $idx => $layout) {
+                if ($layout === 'hero_section') {
+                    $existing_bg = get_post_meta($front_id, "modules_{$idx}_background_image", true);
+                    if (empty($existing_bg)) {
+                        $map_posts = get_posts([
+                            'post_type'      => 'attachment',
+                            'post_status'    => 'inherit',
+                            'name'           => 'australia-flag-map-illustration',
+                            'posts_per_page' => 1,
+                            'fields'         => 'ids',
+                        ]);
+                        if (!$map_posts) {
+                            $map_posts = get_posts([
+                                'post_type'      => 'attachment',
+                                'post_status'    => 'inherit',
+                                's'              => 'australia-flag-map',
+                                'posts_per_page' => 1,
+                                'fields'         => 'ids',
+                            ]);
+                        }
+                        if (!empty($map_posts[0])) {
+                            update_post_meta($front_id, "modules_{$idx}_background_image", (int) $map_posts[0]);
+                            update_post_meta($front_id, "_modules_{$idx}_background_image", 'field_hero_bg');
+                        }
+                    }
+                }
+
+                if ($layout === 'comparison') {
+                    $cmp_defaults = [
+                        'col_feature_label' => ['field_kmg_cmp_c0', 'Feature'],
+                        'col_1_label'       => ['field_kmg_cmp_c1', 'Kamagra Oral Jelly 100mg'],
+                        'col_2_label'       => ['field_kmg_cmp_c2', 'Super Kamagra Jelly 160mg'],
+                        'col_3_label'       => ['field_kmg_cmp_c3', 'Kamagra Effervescent 100mg'],
+                    ];
+                    foreach ($cmp_defaults as $sub => [$fkey, $val]) {
+                        if (trim((string) get_post_meta($front_id, "modules_{$idx}_{$sub}", true)) === '') {
+                            update_post_meta($front_id, "modules_{$idx}_{$sub}", $val);
+                            update_post_meta($front_id, "_modules_{$idx}_{$sub}", $fkey);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     update_option('kmg_content_seed_version', KMG_CONTENT_SEED_VERSION);
     do_action('litespeed_purge_all');
 }, 99);

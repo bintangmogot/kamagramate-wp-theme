@@ -113,6 +113,11 @@ $specs_heading = $opt('product_specs_heading');
 $initial_price = $variations
     ? (float) ($variations[$default_index]['display_price'] ?? $product->get_variation_price('min'))
     : (float) $product->get_price();
+
+$review_summary  = waklert_get_product_review_summary($product_id);
+$review_count    = (int) ($review_summary['review_count'] ?? 0);
+$review_average  = $review_summary['average_rating'] ?? null;
+$no_reviews_text = $opt('product_no_reviews_text', 'Be the first to review');
 ?>
 <main id="main">
 <section class="border-b border-border">
@@ -148,9 +153,18 @@ $initial_price = $variations
                 <p class="mt-3 text-[20.7px] text-muted-foreground"><?php echo esc_html($ingredient); ?></p>
             <?php endif; ?>
 
-            <p class="mt-8 font-heading text-[2.875rem] font-bold leading-none tracking-normal text-ink" data-testid="text-product-price">
-                <?php echo $variations ? wp_kses_post(wc_price($initial_price)) : wp_kses_post($product->get_price_html()); ?>
-            </p>
+            <div class="mt-5" data-testid="product-top-reviews">
+                <a href="#product-reviews" class="inline-flex flex-wrap items-center gap-2.5 rounded-full border border-border bg-primary-softer px-4 py-2 text-[16px] font-semibold text-ink transition-colors hover:border-primary hover:text-primary" aria-label="<?php echo esc_attr($review_count > 0 && $review_average !== null ? sprintf('Rated %s out of 5 based on %d customer reviews. Jump to customer reviews.', number_format((float) $review_average, 1), $review_count) : 'Jump to customer reviews.'); ?>">
+                    <?php echo kmg_rating_stars($review_count > 0 && $review_average !== null ? (float) $review_average : 0.0, 'h-5 w-5'); ?>
+                    <?php if ($review_count > 0 && $review_average !== null) : ?>
+                        <span class="font-heading text-[18px] font-bold text-ink"><?php echo esc_html(number_format((float) $review_average, 1)); ?></span>
+                        <span class="text-muted-foreground" aria-hidden="true">&middot;</span>
+                        <span class="underline underline-offset-2"><?php echo esc_html(sprintf(_n('%s customer review', '%s customer reviews', $review_count, 'kamagramate'), number_format_i18n($review_count))); ?></span>
+                    <?php else : ?>
+                        <span class="underline underline-offset-2"><?php echo esc_html($no_reviews_text); ?></span>
+                    <?php endif; ?>
+                </a>
+            </div>
 
             <?php if (trim(wp_strip_all_tags($summary)) !== '') : ?>
                 <div class="prose mt-8 max-w-none text-[18px] text-muted-foreground" data-testid="text-product-description"><?php echo wp_kses_post($summary); ?></div>
@@ -285,10 +299,6 @@ $initial_price = $variations
 <?php endif; ?>
 
 <?php
-if (apply_filters('waklert_show_product_reviews', false)) {
-    get_template_part('template-parts/product-reviews', null, ['product_id' => $product_id, 'product_name' => $product->get_name()]);
-}
-
 if (have_rows('modules', $product_id)) {
     while (have_rows('modules', $product_id)) {
         the_row();
@@ -297,6 +307,10 @@ if (have_rows('modules', $product_id)) {
         }
         get_template_part('modules/content', get_row_layout());
     }
+}
+
+if (apply_filters('waklert_show_product_reviews', true)) {
+    get_template_part('template-parts/product-reviews', null, ['product_id' => $product_id, 'product_name' => $product->get_name()]);
 }
 
 $related = wc_get_related_products($product_id, 4);

@@ -68,7 +68,10 @@ $heading  = trim((string) get_sub_field('heading')) ?: get_the_title();
                             <span class="flex h-10 w-10 items-center justify-center rounded-full bg-primary-soft font-heading font-bold uppercase text-primary"><?php echo esc_html(mb_substr($name, 0, 1)); ?></span>
                             <span>
                                 <span class="block font-semibold text-ink"><?php echo esc_html($name); ?></span>
-                                <span class="block text-[14px] text-muted-foreground"><?php echo esc_html(trim($meta . ($meta !== '' ? ' / ' : '') . get_the_date('M Y'))); ?></span>
+                                <span class="block text-[14px] text-muted-foreground">
+                                    <?php if ($meta !== '') : ?><?php echo esc_html($meta); ?> / <?php endif; ?>
+                                    <time datetime="<?php echo esc_attr(get_the_date('c')); ?>"><?php echo esc_html(get_the_date('j F Y')); ?></time>
+                                </span>
                             </span>
                         </figcaption>
                     </figure>

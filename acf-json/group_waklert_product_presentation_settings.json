@@ -425,6 +425,22 @@
             },
             "default_value": "",
             "placeholder": ""
+        },
+        {
+            "key": "field_kmg_pdp_rev_h",
+            "label": "Product Reviews Heading",
+            "name": "product_reviews_heading",
+            "type": "text",
+            "instructions": "Use {product} for the product name (e.g. Customer reviews for {product}).",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": ""
         }
     ],
     "location": [

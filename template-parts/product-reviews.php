@@ -1,30 +1,33 @@
 <?php
 /**
- * Product reviews summary, review cards, and submission form.
+ * Dedicated per-product reviews summary, review cards grid, and submission form.
+ * Modelled on Kamagra Jelly AU's per-product reviews pattern, styled in Kamagra Mate's palette.
  *
  * @var array $args Values passed by get_template_part().
  */
 
-$args = isset($args) && is_array($args) ? $args : [];
-$product_id = absint($args['product_id'] ?? get_the_ID());
+$args         = isset($args) && is_array($args) ? $args : [];
+$product_id   = absint($args['product_id'] ?? get_the_ID());
 $product_name = (string) ($args['product_name'] ?? get_the_title($product_id));
+
 $reviews = get_posts([
-    'post_type' => 'review',
-    'post_status' => 'publish',
+    'post_type'      => 'review',
+    'post_status'    => 'publish',
     'posts_per_page' => -1,
-    'orderby' => 'date',
-    'order' => 'DESC',
-    'meta_query' => [[
-        'key' => 'linked_product',
-        'value' => $product_id,
+    'orderby'        => 'date',
+    'order'          => 'DESC',
+    'meta_query'     => [[
+        'key'     => 'linked_product',
+        'value'   => $product_id,
         'compare' => '=',
     ]],
 ]);
-$review_count = count($reviews);
-$rating_count = 0;
-$rating_total = 0;
+
+$review_count   = count($reviews);
+$rating_count   = 0;
+$rating_total   = 0.0;
 $review_ratings = [];
-$rating_counts = array_fill_keys([5, 4, 3, 2, 1], 0);
+$rating_counts  = array_fill_keys([5, 4, 3, 2, 1], 0);
 
 foreach ($reviews as $review) {
     $rating_value = function_exists('get_field')
@@ -39,9 +42,7 @@ foreach ($reviews as $review) {
     }
 }
 
-$average_rating = $rating_count > 0 ? round($rating_total / $rating_count, 1) : null;
-$rounded_rating = $average_rating !== null ? (int) round($average_rating) : 0;
-
+$average_rating     = $rating_count > 0 ? round($rating_total / $rating_count, 1) : null;
 $rating_percentages = [];
 foreach ($rating_counts as $star => $count) {
     $rating_percentages[$star] = $rating_count > 0 ? (int) round(($count / $rating_count) * 100) : 0;
@@ -59,168 +60,161 @@ if ($average_rating !== null) {
         $rating_label = 'Poor';
     }
 }
+
+$heading_tpl = function_exists('waklert_get_product_presentation_option')
+    ? waklert_get_product_presentation_option('product_reviews_heading', 'Customer reviews for {product}')
+    : 'Customer reviews for {product}';
+$section_heading = str_replace('{product}', $product_name, $heading_tpl);
 ?>
 
-<section id="product-reviews" class="scroll-mt-24 border-t border-border bg-muted py-8 md:py-12" data-testid="section-reviews">
-    <div class="container-site max-w-6xl">
-        <header class="mb-10 flex flex-col items-center justify-center text-center">
-            <span class="mb-4 inline-flex items-center gap-1.5 rounded-full bg-primary-softer px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-primary-dark">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 text-accent" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 2.9 6.2 6.8 1-4.9 4.8L18 21l-6-3.2L5.9 21l1.2-7-5-4.8 6.9-1L12 2Z"/></svg>
-                Verified reviews
-            </span>
-            <h2 class="mb-2 font-heading text-3xl font-bold tracking-normal text-ink md:text-4xl">What our customers say</h2>
-            <p class="text-sm font-medium text-muted-foreground md:text-base">Real experiences from verified buyers</p>
+<section id="product-reviews" class="kmg-section scroll-mt-24 border-t border-border bg-primary-softer" data-testid="section-reviews">
+    <div class="kmg-container">
+        <header class="kmg-head kmg-head-center">
+            <h2 class="kmg-h2"><?php echo esc_html($section_heading); ?></h2>
         </header>
 
-        <?php if ($review_count > 0 && $rating_count > 0): ?>
-            <div class="mb-8 flex flex-col gap-8 rounded-3xl border border-border bg-white p-6 shadow-sm md:flex-row md:gap-16 md:p-10">
+        <?php if ($review_count > 0 && $rating_count > 0 && $average_rating !== null) : ?>
+            <div class="kmg-card mb-10 flex flex-col gap-8 md:flex-row md:items-center md:gap-14">
                 <div class="flex shrink-0 flex-col justify-center">
-                    <div class="mb-2 text-sm font-semibold text-muted-foreground">Customer rating</div>
-                    <div class="mb-3 text-5xl font-bold text-ink"><?= esc_html(number_format((float) $average_rating, 1)) ?></div>
-                    <div class="mb-3 flex gap-0.5" aria-label="<?= esc_attr(number_format((float) $average_rating, 1)) ?> out of 5 stars">
-                        <?php for ($star = 1; $star <= 5; $star++): ?>
-                            <span class="flex h-6 w-6 items-center justify-center rounded-sm <?= $star <= $rounded_rating ? 'bg-primary' : 'bg-slate-200' ?>">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 2.9 6.2 6.8 1-4.9 4.8L18 21l-6-3.2L5.9 21l1.2-7-5-4.8 6.9-1L12 2Z"/></svg>
-                            </span>
-                        <?php endfor; ?>
+                    <p class="text-[15px] font-semibold text-muted-foreground"><?php esc_html_e('Customer Rating', 'kamagramate'); ?></p>
+                    <p class="mt-2 font-heading text-[3.5rem] font-bold leading-none text-ink"><?php echo esc_html(number_format((float) $average_rating, 1)); ?></p>
+                    <div class="mt-3">
+                        <?php echo kmg_rating_stars((float) $average_rating, 'h-5 w-5'); ?>
                     </div>
-                    <div class="mb-1 font-bold text-ink"><?= esc_html($rating_label) ?></div>
-                    <div class="text-xs font-medium text-muted-foreground">Based on <?= esc_html(number_format_i18n($review_count)) ?> <?= esc_html(_n('review', 'reviews', $review_count, 'modmy')) ?></div>
+                    <p class="mt-2 font-heading text-lg font-bold text-ink"><?php echo esc_html($rating_label); ?></p>
+                    <p class="mt-0.5 text-[15px] text-muted-foreground">
+                        <?php echo esc_html(sprintf(_n('Based on %s customer review', 'Based on %s customer reviews', $review_count, 'kamagramate'), number_format_i18n($review_count))); ?>
+                    </p>
                 </div>
 
-                <div class="flex w-full max-w-lg flex-1 flex-col justify-center gap-3">
-                    <?php foreach ([5, 4, 3, 2, 1] as $star): ?>
-                        <div class="flex items-center gap-4 text-xs font-semibold text-muted-foreground">
-                            <span class="w-10 whitespace-nowrap"><?= esc_html($star) ?>-star</span>
-                            <span class="h-2.5 flex-1 overflow-hidden rounded-full bg-muted">
-                                <span class="block h-full rounded-full bg-primary" style="width: <?= esc_attr($rating_percentages[$star]) ?>%"></span>
+                <div class="flex w-full max-w-xl flex-1 flex-col justify-center gap-3">
+                    <?php foreach ([5, 4, 3, 2, 1] as $star) : ?>
+                        <div class="flex items-center gap-4 text-[15px] font-semibold text-muted-foreground">
+                            <span class="w-14 whitespace-nowrap text-ink"><?php echo esc_html($star); ?> star</span>
+                            <span class="h-3 flex-1 overflow-hidden rounded-full bg-primary-soft">
+                                <span class="block h-full rounded-full bg-primary" style="width: <?php echo esc_attr((string) $rating_percentages[$star]); ?>%"></span>
                             </span>
-                            <span class="w-10 text-right"><?= esc_html($rating_percentages[$star]) ?>%</span>
+                            <span class="w-11 text-right"><?php echo esc_html((string) $rating_percentages[$star]); ?>%</span>
                         </div>
                     <?php endforeach; ?>
                 </div>
             </div>
         <?php endif; ?>
 
-        <?php if ($review_count > 1): ?>
-            <div class="mb-4 flex justify-end gap-2 pr-2">
-                <button type="button" class="waklert-review-prev flex h-9 w-9 items-center justify-center rounded-full border border-border bg-white text-muted-foreground transition-colors hover:border-primary-light hover:text-primary-dark" aria-label="Previous reviews">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m15 18-6-6 6-6"/></svg>
-                </button>
-                <button type="button" class="waklert-review-next flex h-9 w-9 items-center justify-center rounded-full border border-border bg-white text-muted-foreground transition-colors hover:border-primary-light hover:text-primary-dark" aria-label="Next reviews">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m9 18 6-6-6-6"/></svg>
-                </button>
-            </div>
-        <?php endif; ?>
-
-        <?php if ($reviews): ?>
-            <div class="waklert-review-slider mb-8 flex snap-x snap-mandatory gap-6 overflow-x-auto pb-8" aria-label="Customer reviews">
-                <?php foreach ($reviews as $index => $review):
-                    $post_id = $review->ID;
-                    $title = get_the_title($post_id);
-                    $body = get_post_field('post_content', $post_id);
-                    $reviewer = function_exists('get_field') ? get_field('name', $post_id) : '';
-                    $reviewer = $reviewer ?: $review->post_title;
-                    $reviewer_meta = function_exists('get_field') ? get_field('reviewer_meta', $post_id) : '';
-                    $rating_value = $review_ratings[$post_id] ?? null;
-                    $name_parts = preg_split('/\s+/', trim((string) $reviewer)) ?: [];
+        <?php if ($reviews) : ?>
+            <div class="mb-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3" aria-label="<?php esc_attr_e('Customer reviews', 'kamagramate'); ?>">
+                <?php foreach ($reviews as $index => $review) :
+                    $post_id       = $review->ID;
+                    $title         = get_the_title($post_id);
+                    $body          = trim(wp_strip_all_tags((string) get_post_field('post_content', $post_id)));
+                    $reviewer      = function_exists('get_field') ? trim((string) get_field('name', $post_id)) : '';
+                    $reviewer      = $reviewer !== '' ? $reviewer : 'Verified Customer';
+                    $reviewer_meta = function_exists('get_field') ? trim((string) get_field('reviewer_meta', $post_id)) : '';
+                    $rating_value  = $review_ratings[$post_id] ?? 5;
+                    $clean_name    = preg_split('/\s*(?:\x{2014}|\x{2013}|-|,|\|)\s*/u', $reviewer) ?: [$reviewer];
+                    $name_parts    = preg_split('/\s+/', trim((string) ($clean_name[0] ?? $reviewer))) ?: [];
                     $first_initial = !empty($name_parts[0])
                         ? (function_exists('mb_substr') ? mb_substr($name_parts[0], 0, 1) : substr($name_parts[0], 0, 1))
-                        : 'W';
-                    $last_name = count($name_parts) > 1 ? end($name_parts) : '';
-                    $last_initial = $last_name !== ''
+                        : 'C';
+                    $last_name     = count($name_parts) > 1 ? end($name_parts) : '';
+                    $last_initial  = $last_name !== ''
                         ? (function_exists('mb_substr') ? mb_substr($last_name, 0, 1) : substr($last_name, 0, 1))
                         : '';
-                    $initials = strtoupper($first_initial . $last_initial);
-                    $is_verified = !$reviewer_meta || stripos((string) $reviewer_meta, 'verified') !== false;
-                ?>
-                    <article class="w-full shrink-0 snap-start rounded-2xl border border-border bg-white p-6 shadow-sm sm:w-[350px]" data-testid="review-<?= esc_attr($index) ?>">
-                        <?php if (is_numeric($rating_value) && (float) $rating_value >= 1 && (float) $rating_value <= 5): ?>
-                            <div class="mb-4 flex gap-0.5" aria-label="<?= esc_attr($rating_value) ?> out of 5 stars">
-                                <?php for ($star = 1; $star <= 5; $star++): ?>
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 <?= $star <= round((float) $rating_value) ? 'text-accent' : 'text-slate-200' ?>" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 2.9 6.2 6.8 1-4.9 4.8L18 21l-6-3.2L5.9 21l1.2-7-5-4.8 6.9-1L12 2Z"/></svg>
-                                <?php endfor; ?>
-                            </div>
+                    $initials      = strtoupper($first_initial . $last_initial);
+                    $badge_label   = $reviewer_meta !== '' ? $reviewer_meta : 'Verified Buyer';
+                    $review_date   = get_the_date('j F Y', $post_id);
+                    $review_iso    = get_the_date('c', $post_id);
+                    ?>
+                    <article class="kmg-card flex flex-col" data-testid="review-<?php echo esc_attr((string) $index); ?>">
+                        <div class="flex items-center justify-between gap-3">
+                            <?php echo kmg_rating_stars(is_numeric($rating_value) ? (float) $rating_value : 5.0, 'h-4 w-4'); ?>
+                            <span class="inline-flex shrink-0 items-center gap-1 rounded-full bg-success-soft px-2.5 py-1 text-[13px] font-semibold text-success">
+                                <?php echo kmg_glyph('check', 'h-3.5 w-3.5'); ?>
+                                <?php echo esc_html($badge_label); ?>
+                            </span>
+                        </div>
+
+                        <h3 class="mt-5 font-heading text-xl font-bold leading-snug text-ink"><?php echo esc_html($title); ?></h3>
+                        <?php if ($body !== '') : ?>
+                            <blockquote class="mt-3 flex-1 text-[17px] leading-relaxed text-muted-foreground"><?php echo esc_html($body); ?></blockquote>
                         <?php endif; ?>
 
-                        <h3 class="mb-2 text-[15px] font-bold leading-snug text-ink"><?= esc_html($title) ?></h3>
-                        <div class="mb-6 line-clamp-4 flex-1 text-[13px] leading-relaxed text-muted-foreground"><?= wp_kses_post($body) ?></div>
-
-                        <div class="mt-auto flex items-center justify-between gap-3 border-t border-border pt-4">
-                            <div class="flex min-w-0 items-center gap-3">
-                                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-softer text-[11px] font-bold uppercase tracking-wider text-primary-dark"><?= esc_html($initials) ?></span>
-                                <span class="flex min-w-0 flex-col">
-                                    <span class="truncate text-[13px] font-bold leading-tight text-ink"><?= esc_html($reviewer) ?></span>
-                                    <span class="mt-0.5 text-[10px] font-medium text-muted-foreground"><?= esc_html(get_the_date('j F Y', $post_id)) ?></span>
-                                </span>
-                            </div>
-                            <span class="inline-flex shrink-0 items-center gap-1 rounded bg-primary-softer px-2 py-1 text-[9px] font-bold uppercase tracking-wider text-primary-dark">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/></svg>
-                                <?= esc_html($is_verified ? 'Verified' : 'Review') ?>
+                        <div class="mt-6 flex items-center gap-3 border-t border-border pt-5">
+                            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-soft font-heading text-[14px] font-bold uppercase text-primary" aria-hidden="true"><?php echo esc_html($initials); ?></span>
+                            <span class="min-w-0">
+                                <span class="block truncate text-[15px] font-semibold text-ink"><?php echo esc_html($reviewer); ?></span>
+                                <?php if ($review_date !== '') : ?>
+                                    <time datetime="<?php echo esc_attr($review_iso); ?>" class="block text-[14px] text-muted-foreground"><?php echo esc_html($review_date); ?></time>
+                                <?php endif; ?>
                             </span>
                         </div>
                     </article>
                 <?php endforeach; ?>
             </div>
-        <?php else: ?>
-            <div class="mb-8 rounded-2xl border border-border bg-white p-8 text-center md:p-12">
-                <p class="font-medium text-muted-foreground">No reviews yet. Be the first to review this product.</p>
+        <?php else : ?>
+            <div class="kmg-card mx-auto mb-10 max-w-3xl text-center">
+                <p class="text-[18px] text-muted-foreground">
+                    <?php echo esc_html(sprintf('No reviews yet for %s. Be the first to share your experience below.', $product_name)); ?>
+                </p>
             </div>
         <?php endif; ?>
 
-        <div class="relative mx-auto mt-8 max-w-2xl overflow-hidden rounded-2xl border border-border bg-white p-6 shadow-sm md:p-8">
-            <div class="mb-5 flex items-center gap-3 border-b border-border pb-5">
-                <span class="flex h-10 w-10 items-center justify-center rounded-full bg-primary-softer text-primary-dark">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <div class="kmg-card mx-auto max-w-3xl">
+            <div class="mb-6 flex items-center gap-3 border-b border-border pb-5">
+                <span class="kmg-icon !h-11 !w-11 !rounded-xl" aria-hidden="true">
+                    <?php echo kmg_glyph('chat', 'h-5 w-5'); ?>
                 </span>
-                <h3 class="font-bold text-ink">Write a Review <span class="font-normal text-muted-foreground">for <?= esc_html($product_name) ?></span></h3>
+                <h3 class="font-heading text-2xl font-bold text-ink">
+                    <?php echo esc_html(sprintf('Write a Review for %s', $product_name)); ?>
+                </h3>
             </div>
 
-            <form id="waklert-product-review-form" class="space-y-4" data-endpoint="<?= esc_url(admin_url('admin-ajax.php')) ?>">
+            <form id="waklert-product-review-form" class="space-y-5" data-endpoint="<?php echo esc_url(admin_url('admin-ajax.php')); ?>">
                 <input type="hidden" name="action" value="waklert_submit_product_review">
-                <input type="hidden" name="product_id" value="<?= esc_attr($product_id) ?>">
+                <input type="hidden" name="product_id" value="<?php echo esc_attr((string) $product_id); ?>">
                 <input type="hidden" name="rating" value="0" required>
                 <?php wp_nonce_field('waklert_submit_product_review', 'review_nonce'); ?>
 
                 <div>
-                    <label class="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-muted-foreground">Your rating</label>
-                    <div class="flex items-center gap-1" role="group" aria-label="Choose a rating">
-                        <?php for ($star = 1; $star <= 5; $star++): ?>
-                            <button type="button" class="waklert-review-star text-slate-300 transition-colors hover:text-accent" data-rating="<?= esc_attr($star) ?>" aria-label="<?= esc_attr($star) ?> star<?= $star === 1 ? '' : 's' ?>" aria-pressed="false">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 2.9 6.2 6.8 1-4.9 4.8L18 21l-6-3.2L5.9 21l1.2-7-5-4.8 6.9-1L12 2Z"/></svg>
+                    <span class="mb-2 block text-[14px] font-semibold text-ink"><?php esc_html_e('Your Rating', 'kamagramate'); ?></span>
+                    <div class="flex items-center gap-1" role="group" aria-label="<?php esc_attr_e('Choose a rating', 'kamagramate'); ?>">
+                        <?php for ($star = 1; $star <= 5; $star++) : ?>
+                            <button type="button" class="waklert-review-star text-input transition-colors hover:text-accent" data-rating="<?php echo esc_attr((string) $star); ?>" aria-label="<?php echo esc_attr($star . ($star === 1 ? ' star' : ' stars')); ?>" aria-pressed="false">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8L12 3.5Z"/></svg>
                             </button>
                         <?php endfor; ?>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 gap-3 md:grid-cols-3">
-                    <label class="block text-[11px] font-bold uppercase tracking-wider text-muted-foreground">Name
-                        <input type="text" name="reviewer_name" required autocomplete="name" placeholder="Your name" class="mt-1.5 w-full rounded-lg border border-border bg-white px-4 py-3 text-sm font-normal normal-case tracking-normal text-ink placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+                <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+                    <label class="block text-[14px] font-semibold text-ink">
+                        <?php esc_html_e('Name', 'kamagramate'); ?>
+                        <input type="text" name="reviewer_name" required autocomplete="name" placeholder="Your name" class="mt-1.5 w-full rounded-xl border border-input bg-white px-4 py-3 text-[16px] font-normal text-ink placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
                     </label>
-                    <label class="block text-[11px] font-bold uppercase tracking-wider text-muted-foreground">Email
-                        <input type="email" name="reviewer_email" required autocomplete="email" placeholder="you@example.com" class="mt-1.5 w-full rounded-lg border border-border bg-white px-4 py-3 text-sm font-normal normal-case tracking-normal text-ink placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+                    <label class="block text-[14px] font-semibold text-ink">
+                        <?php esc_html_e('Email', 'kamagramate'); ?>
+                        <input type="email" name="reviewer_email" required autocomplete="email" placeholder="you@example.com" class="mt-1.5 w-full rounded-xl border border-input bg-white px-4 py-3 text-[16px] font-normal text-ink placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
                     </label>
-                    <label class="block text-[11px] font-bold uppercase tracking-wider text-muted-foreground">Title
-                        <input type="text" name="review_title" required placeholder="Summarize your review" class="mt-1.5 w-full rounded-lg border border-border bg-white px-4 py-3 text-sm font-normal normal-case tracking-normal text-ink placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+                    <label class="block text-[14px] font-semibold text-ink">
+                        <?php esc_html_e('Review Title', 'kamagramate'); ?>
+                        <input type="text" name="review_title" required placeholder="Summarize your review" class="mt-1.5 w-full rounded-xl border border-input bg-white px-4 py-3 text-[16px] font-normal text-ink placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
                     </label>
                 </div>
 
-                <label class="block text-[11px] font-bold uppercase tracking-wider text-muted-foreground">Your review
-                    <textarea name="review_content" required rows="4" placeholder="Share your experience..." class="mt-1.5 w-full resize-y rounded-lg border border-border bg-white px-4 py-3 text-sm font-normal normal-case tracking-normal text-ink placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"></textarea>
+                <label class="block text-[14px] font-semibold text-ink">
+                    <?php esc_html_e('Your Review', 'kamagramate'); ?>
+                    <textarea name="review_content" required rows="4" placeholder="Share your experience with this product..." class="mt-1.5 w-full resize-y rounded-xl border border-input bg-white px-4 py-3 text-[16px] font-normal text-ink placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"></textarea>
                 </label>
 
-                <div class="flex flex-col items-center justify-between gap-4 pt-2 sm:flex-row">
-                    <p class="w-full text-left text-[10px] text-muted-foreground sm:w-auto">All fields are required.</p>
-                    <div class="flex w-full flex-col items-end sm:w-auto">
-                        <button type="submit" class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-5 py-2.5 sm:px-8 sm:py-3.5 text-xs sm:text-sm font-bold text-primary-foreground transition-colors hover:bg-primary-dark focus:outline-none focus:ring-4 focus:ring-primary/20 disabled:cursor-wait disabled:opacity-70 sm:w-auto">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13"/></svg>
-                            Submit Review
-                        </button>
-                        <span class="mt-2 text-[10px] font-medium text-muted-foreground">Moderated before publishing</span>
-                    </div>
+                <div class="flex flex-col items-start justify-between gap-4 pt-2 sm:flex-row sm:items-center">
+                    <p class="text-[14px] text-muted-foreground"><?php esc_html_e('All fields are required. Reviews are moderated before publishing.', 'kamagramate'); ?></p>
+                    <button type="submit" class="kmg-btn kmg-btn-primary w-full shrink-0 sm:w-auto">
+                        <?php echo kmg_glyph('send', 'h-4 w-4'); ?>
+                        <?php esc_html_e('Submit Review', 'kamagramate'); ?>
+                    </button>
                 </div>
 
-                <div id="waklert-review-form-message" class="hidden rounded-lg p-4 text-sm font-bold" role="status" aria-live="polite"></div>
+                <div id="waklert-review-form-message" class="hidden rounded-xl p-4 text-[15px] font-semibold" role="status" aria-live="polite"></div>
             </form>
         </div>
     </div>
@@ -228,19 +222,27 @@ if ($average_rating !== null) {
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-    const section = document.querySelector('[data-testid="section-reviews"]');
+    const section = document.getElementById('product-reviews');
     if (!section) return;
 
-    const slider = section.querySelector('.waklert-review-slider');
-    const firstCard = slider ? slider.querySelector('article') : null;
-    const slideBy = firstCard ? firstCard.getBoundingClientRect().width + 24 : 374;
+    function scrollToReviews(updateHash) {
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        section.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+        if (updateHash && history.replaceState) {
+            history.replaceState(null, '', window.location.pathname + window.location.search + '#product-reviews');
+        }
+    }
 
-    section.querySelector('.waklert-review-prev')?.addEventListener('click', function () {
-        slider?.scrollBy({ left: -slideBy, behavior: 'smooth' });
+    document.addEventListener('click', function (event) {
+        const link = event.target.closest ? event.target.closest('a[href="#product-reviews"]') : null;
+        if (!link) return;
+        event.preventDefault();
+        scrollToReviews(true);
     });
-    section.querySelector('.waklert-review-next')?.addEventListener('click', function () {
-        slider?.scrollBy({ left: slideBy, behavior: 'smooth' });
-    });
+
+    if (window.location.hash === '#product-reviews') {
+        setTimeout(function () { scrollToReviews(false); }, 180);
+    }
 
     const form = section.querySelector('#waklert-product-review-form');
     if (!form) return;
@@ -254,7 +256,7 @@ document.addEventListener('DOMContentLoaded', function () {
         stars.forEach(function (star) {
             const isActive = Number(star.dataset.rating) <= Number(value);
             star.classList.toggle('text-accent', isActive);
-            star.classList.toggle('text-slate-300', !isActive);
+            star.classList.toggle('text-input', !isActive);
             star.setAttribute('aria-pressed', isActive && Number(star.dataset.rating) === Number(value) ? 'true' : 'false');
         });
     }
@@ -279,7 +281,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         if (!Number(ratingInput.value)) {
             message.textContent = 'Please select a star rating.';
-            message.className = 'rounded-lg bg-red-50 p-4 text-sm font-bold text-red-700';
+            message.className = 'rounded-xl bg-destructive-soft p-4 text-[15px] font-semibold text-destructive';
             return;
         }
 
@@ -300,8 +302,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 ? result.data.message
                 : (result.data?.message || 'Your review could not be submitted. Please try again.');
             message.className = success
-                ? 'rounded-lg bg-primary-softer p-4 text-sm font-bold text-primary-dark'
-                : 'rounded-lg bg-red-50 p-4 text-sm font-bold text-red-700';
+                ? 'rounded-xl bg-success-soft p-4 text-[15px] font-semibold text-success'
+                : 'rounded-xl bg-destructive-soft p-4 text-[15px] font-semibold text-destructive';
 
             if (success) {
                 form.reset();
@@ -309,7 +311,7 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         } catch (error) {
             message.textContent = 'A network error occurred. Please try again.';
-            message.className = 'rounded-lg bg-red-50 p-4 text-sm font-bold text-red-700';
+            message.className = 'rounded-xl bg-destructive-soft p-4 text-[15px] font-semibold text-destructive';
         } finally {
             submitButton.innerHTML = originalButton;
             submitButton.disabled = false;
