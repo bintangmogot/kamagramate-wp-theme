@@ -117,9 +117,10 @@ function kmg_resolve_link(string $url): string {
 }
 
 /**
- * Sync Theme Settings, Page Modules, and Product Presentation field groups from acf-json into any
- * existing DB copies so updated fields and labels appear in WP Admin without a manual ACF sync.
- * Field names are unchanged, so saved values are kept. Runs once per version.
+ * Sync Theme Settings and Product Presentation field groups from acf-json into any existing DB
+ * copies so updated options fields appear in WP Admin without a manual ACF sync.
+ * Field names are unchanged, so saved values are kept. Never auto-imports group_page_modules
+ * (flexible_content loads directly from acf-json). Runs once per version.
  */
 add_action('acf/init', function () {
     if (get_option('kmg_theme_settings_json_ver') === KMG_CONTENT_SEED_VERSION || !function_exists('acf_import_field_group')) {
@@ -132,28 +133,32 @@ add_action('acf/init', function () {
     ]);
     $groups_to_sync = [
         'group_theme_settings',
-        'group_page_modules',
         'group_waklert_product_presentation_settings',
     ];
-    foreach ($groups_to_sync as $group_key) {
-        $json_path = get_stylesheet_directory() . '/acf-json/' . $group_key . '.json';
-        $json_data = file_exists($json_path) ? json_decode((string) file_get_contents($json_path), true) : null;
-        if (!is_array($json_data) || empty($json_data['key'])) {
-            continue;
-        }
-        $first_matched = false;
-        foreach ($acf_posts as $p) {
-            if ($p->post_name !== $group_key && $p->post_excerpt !== $group_key) {
+    add_filter('acf/settings/save_json', '__return_false', 999);
+    try {
+        foreach ($groups_to_sync as $group_key) {
+            $json_path = get_stylesheet_directory() . '/acf-json/' . $group_key . '.json';
+            $json_data = file_exists($json_path) ? json_decode((string) file_get_contents($json_path), true) : null;
+            if (!is_array($json_data) || empty($json_data['key'])) {
                 continue;
             }
-            if (!$first_matched) {
-                $first_matched = true;
-                $json_data['ID'] = $p->ID;
-                acf_import_field_group($json_data);
-            } else {
-                wp_delete_post($p->ID, true);
+            $first_matched = false;
+            foreach ($acf_posts as $p) {
+                if ($p->post_name !== $group_key && $p->post_excerpt !== $group_key) {
+                    continue;
+                }
+                if (!$first_matched) {
+                    $first_matched = true;
+                    $json_data['ID'] = $p->ID;
+                    acf_import_field_group($json_data);
+                } else {
+                    wp_delete_post($p->ID, true);
+                }
             }
         }
+    } finally {
+        remove_filter('acf/settings/save_json', '__return_false', 999);
     }
     update_option('kmg_theme_settings_json_ver', KMG_CONTENT_SEED_VERSION);
 }, 22);
