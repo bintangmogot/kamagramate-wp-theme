@@ -28,14 +28,14 @@ if ($badge === '' && $product->is_featured()) {
 }
 $ingredient = trim((string) get_field('product_active_ingredient', $product_id));
 $reviews    = waklert_get_product_review_summary($product_id);
-$unit_price = waklert_get_product_unit_price($product);
+$rev_count  = (int) ($reviews['review_count'] ?? 0);
+$rev_avg    = $reviews['average_rating'] ?? null;
 
 $label_in      = waklert_get_product_presentation_option('card_in_stock_label');
 $label_out     = waklert_get_product_presentation_option('card_out_of_stock_label');
 $label_cta     = waklert_get_product_presentation_option('card_cta_label');
 $label_unit    = waklert_get_product_presentation_option('card_pack_unit_label');
-$label_per     = waklert_get_product_presentation_option('card_per_unit_suffix');
-$label_from    = waklert_get_product_presentation_option('card_from_label');
+$label_no_rev  = waklert_get_product_presentation_option('product_no_reviews_text', 'Be the first to review');
 
 $pills = [];
 if ($product->is_type('variable')) {
@@ -78,13 +78,6 @@ $first_price = $pills ? $pills[0]['price'] : $product->get_price_html();
     </a>
 
     <div class="flex flex-1 flex-col px-3 pb-3 pt-4 text-center">
-        <?php if ($reviews['review_count'] > 0) : ?>
-            <a href="<?php echo esc_url($link . '#product-reviews'); ?>" class="mx-auto mb-1.5 inline-flex items-center gap-2 text-[14px] font-semibold uppercase tracking-wide text-ink">
-                <?php echo kmg_stars((int) round($reviews['average_rating'] ?: 5), 'h-3.5 w-3.5'); ?>
-                <span>(<?php echo esc_html($reviews['review_count']); ?>)</span>
-            </a>
-        <?php endif; ?>
-
         <h3 class="font-heading text-[1.5rem] font-bold leading-tight text-ink">
             <a href="<?php echo esc_url($link); ?>" class="hover:text-primary"><?php echo esc_html($title); ?></a>
         </h3>
@@ -104,9 +97,15 @@ $first_price = $pills ? $pills[0]['price'] : $product->get_price_html();
         <?php endif; ?>
 
         <p class="dynamic-price mt-4 font-heading text-[1.875rem] font-bold leading-none text-ink [&_del]:mr-2 [&_del]:text-base [&_del]:font-medium [&_del]:text-muted-foreground [&_ins]:no-underline"><?php echo wp_kses_post($first_price); ?></p>
-        <?php if ($unit_price !== null && $label_per !== '') : ?>
-            <p class="mt-1 text-[14px] text-muted-foreground"><?php echo esc_html(trim($label_from . ' ' . waklert_format_product_unit_price($unit_price) . $label_per)); ?></p>
-        <?php endif; ?>
+        <a href="<?php echo esc_url($link . '#product-reviews'); ?>" class="mx-auto mt-2 inline-flex flex-wrap items-center justify-center gap-1.5 text-[14px] font-semibold text-muted-foreground transition-colors hover:text-primary" data-testid="product-card-reviews">
+            <?php echo kmg_rating_stars($rev_count > 0 && $rev_avg !== null ? (float) $rev_avg : 0.0, 'h-4 w-4'); ?>
+            <?php if ($rev_count > 0 && $rev_avg !== null) : ?>
+                <span class="font-bold text-ink"><?php echo esc_html(number_format((float) $rev_avg, 1)); ?></span>
+                <span class="underline underline-offset-2">(<?php echo esc_html(sprintf(_n('%s review', '%s reviews', $rev_count, 'kamagramate'), number_format_i18n($rev_count))); ?>)</span>
+            <?php else : ?>
+                <span class="underline underline-offset-2"><?php echo esc_html($label_no_rev); ?></span>
+            <?php endif; ?>
+        </a>
 
         <div class="mt-auto pt-4">
             <?php if ($in_stock) : ?>

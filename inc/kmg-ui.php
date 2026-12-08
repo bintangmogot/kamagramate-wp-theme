@@ -61,6 +61,32 @@ function kmg_stars(int $rating = 5, string $class = 'h-4 w-4'): string {
 }
 
 /**
+ * Fractional star row (0.0 to 5.0) for product cards, product hero rating links, and review summaries.
+ */
+function kmg_rating_stars(float $rating = 0.0, string $class = 'h-4 w-4', string $aria_label = ''): string {
+    $rating = max(0.0, min(5.0, $rating));
+    if ($aria_label === '') {
+        $aria_label = $rating > 0
+            ? sprintf('%s out of 5 stars', number_format($rating, 1))
+            : 'No ratings yet';
+    }
+    $path = '<path d="m12 3.5 2.6 5.3 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8L12 3.5Z"/>';
+    $out  = '<span class="inline-flex shrink-0 items-center gap-0.5" role="img" aria-label="' . esc_attr($aria_label) . '">';
+    for ($star = 1; $star <= 5; $star++) {
+        $fill_pct = (int) round(max(0.0, min(1.0, $rating - $star + 1.0)) * 100);
+        $out .= '<span class="relative inline-block ' . esc_attr($class) . '">';
+        $out .= '<svg class="' . esc_attr($class) . ' text-input" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' . $path . '</svg>';
+        if ($fill_pct > 0) {
+            $out .= '<span class="absolute inset-0 overflow-hidden text-accent" style="width:' . esc_attr((string) $fill_pct) . '%">';
+            $out .= '<svg class="' . esc_attr($class) . '" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' . $path . '</svg>';
+            $out .= '</span>';
+        }
+        $out .= '</span>';
+    }
+    return $out . '</span>';
+}
+
+/**
  * Section header: eyebrow, heading, lead. Prints nothing when all are empty.
  *
  * @param array $args {

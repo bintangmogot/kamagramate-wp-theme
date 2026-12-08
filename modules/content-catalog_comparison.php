@@ -138,24 +138,16 @@ $get_variations = static function ($product) {
                         </div>
                     <?php endif; ?>
 
-                    <?php if (apply_filters('waklert_show_product_card_reviews', false)): ?>
-                        <?php if ($review_summary['review_count'] > 0): ?>
-                            <a href="<?= esc_url(get_permalink($product->get_id()) . '#product-reviews') ?>" class="mt-2 inline-flex w-fit items-center gap-1.5 text-xs text-muted-foreground transition-colors hover:text-primary-dark" aria-label="Read <?= esc_attr($review_summary['review_count']) ?> product reviews">
-                                <?php if ($review_summary['rating_count'] > 0): ?>
-                                    <?= kmg_stars(1, 'h-3.5 w-3.5') ?>
-                                    <span class="font-semibold text-ink"><?= esc_html(number_format($review_summary['average_rating'], 1)) ?></span>
-                                    <span aria-hidden="true">·</span>
-                                <?php endif; ?>
-                                <span>(<?= esc_html($review_summary['review_count']) ?> <?= esc_html($review_summary['review_count'] === 1 ? 'review' : 'reviews') ?>)</span>
-                            </a>
-                        <?php else: ?>
-                            <a href="<?= esc_url(get_permalink($product->get_id()) . '#product-reviews') ?>" class="mt-2 inline-flex w-fit text-xs text-muted-foreground transition-colors hover:text-primary-dark">
-                                <?= esc_html($no_reviews_text) ?>
-                            </a>
-                        <?php endif; ?>
-                    <?php endif; ?>
-                    <?php if ($unit_price !== null): ?>
-                        <p class="mt-1 text-sm font-semibold text-primary-dark">From <?= wp_kses_post(wc_price($unit_price, array('decimals' => 2))) ?>/tab</p>
+                    <?php if (apply_filters('waklert_show_product_card_reviews', true)): ?>
+                        <a href="<?= esc_url(get_permalink($product->get_id()) . '#product-reviews') ?>" class="mt-2 inline-flex w-fit items-center gap-1.5 text-xs font-semibold text-muted-foreground transition-colors hover:text-primary" aria-label="<?= esc_attr($review_summary['review_count'] > 0 ? sprintf('Read %d product reviews', $review_summary['review_count']) : $no_reviews_text) ?>">
+                            <?= kmg_rating_stars($review_summary['review_count'] > 0 && $review_summary['average_rating'] !== null ? (float) $review_summary['average_rating'] : 0.0, 'h-3.5 w-3.5') ?>
+                            <?php if ($review_summary['review_count'] > 0 && $review_summary['average_rating'] !== null): ?>
+                                <span class="font-bold text-ink"><?= esc_html(number_format($review_summary['average_rating'], 1)) ?></span>
+                                <span class="underline underline-offset-2">(<?= esc_html($review_summary['review_count']) ?> <?= esc_html($review_summary['review_count'] === 1 ? 'review' : 'reviews') ?>)</span>
+                            <?php else: ?>
+                                <span class="underline underline-offset-2"><?= esc_html($no_reviews_text) ?></span>
+                            <?php endif; ?>
+                        </a>
                     <?php endif; ?>
 
                     <dl class="mt-4 divide-y divide-border border-y border-border text-sm">

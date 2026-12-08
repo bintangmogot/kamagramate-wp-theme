@@ -25,6 +25,9 @@ require_once MODMY_THEME_DIR . '/inc/enqueue.php';
 // 3. ACF Theme Options (Global settings)
 require_once MODMY_THEME_DIR . '/inc/theme-options.php';
 
+// 3b. Default texts and bank details for Theme Settings -> Checkout & Emails (seeded once into WP Admin)
+require_once MODMY_THEME_DIR . '/inc/content-seed.php';
+
 // 4. Shortcodes
 require_once MODMY_THEME_DIR . '/inc/shortcodes.php';
 
@@ -495,12 +498,17 @@ function modmy_fix_zero_pack_sizes() {
     exit;
 }
 
-// Custom BACS card on the Thank You page. Accounts come from WooCommerce -> Payments ->
-// Direct bank transfer; labels from Theme Settings -> Interface Labels.
+// Custom BACS card on the Thank You page. Bank details come from Theme Settings -> Checkout & Emails
+// (the single source); labels from Theme Settings -> Interface Labels.
 add_action("woocommerce_thankyou_bacs", "modmy_custom_bacs_details", 5);
 function modmy_custom_bacs_details($order_id) {
-    $gateways = function_exists('WC') && WC()->payment_gateways ? WC()->payment_gateways->payment_gateways() : [];
-    $accounts = isset($gateways['bacs']) ? (array) $gateways['bacs']->account_details : [];
+    $bank = kmg_bank_details();
+    $accounts = array_filter([$bank['bank'], $bank['name'], $bank['bsb'], $bank['number']]) ? [[
+        'bank_name'      => $bank['bank'],
+        'account_name'   => $bank['name'],
+        'sort_code'      => $bank['bsb'],
+        'account_number' => $bank['number'],
+    ]] : [];
     if (!$accounts) {
         return;
     }
@@ -512,7 +520,6 @@ function modmy_custom_bacs_details($order_id) {
         'account_name'   => $label('label_account_name'),
         'sort_code'      => $label('label_bsb'),
         'account_number' => $label('label_account_number'),
-        'bic'            => $label('label_swift'),
     ];
 
     echo '<style>.woocommerce-bacs-bank-details { display: none !important; }</style>';

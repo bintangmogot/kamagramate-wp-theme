@@ -34,16 +34,23 @@ $track_id = 'kmg-reviews-' . wp_unique_id();
                 $name    = trim((string) get_field('name', $post_id)) ?: get_the_title($post_id);
                 $meta    = trim((string) get_field('reviewer_meta', $post_id));
                 $rating  = (int) (get_field('rating', $post_id) ?: 5);
+                $date    = get_the_date('j F Y', $post_id);
+                $iso     = get_the_date('c', $post_id);
                 ?>
                 <figure class="kmg-card flex w-[85%] flex-col sm:w-[420px]">
-                    <?php echo kmg_stars($rating); ?>
+                    <div class="flex items-center justify-between gap-3">
+                        <?php echo kmg_stars($rating); ?>
+                        <?php if ($date !== '') : ?>
+                            <time datetime="<?php echo esc_attr($iso); ?>" class="shrink-0 text-[14px] font-medium text-muted-foreground"><?php echo esc_html($date); ?></time>
+                        <?php endif; ?>
+                    </div>
                     <p class="mt-5 font-heading text-xl font-bold tracking-normal text-ink"><?php echo esc_html(get_the_title($post_id)); ?></p>
                     <?php if ($body !== '') : ?>
                         <blockquote class="mt-3 text-[17px] leading-relaxed text-muted-foreground"><?php echo esc_html(wp_trim_words($body, 48, '...')); ?></blockquote>
                     <?php endif; ?>
-                    <figcaption class="mt-auto pt-8 text-[15px]">
-                        <span class="font-semibold text-ink"><?php echo esc_html($name); ?></span>
-                        <?php if ($meta !== '') : ?><span class="block text-muted-foreground"><?php echo esc_html($meta); ?></span><?php endif; ?>
+                    <figcaption class="mt-auto border-t border-border pt-5 text-[15px]">
+                        <span class="block font-semibold text-ink"><?php echo esc_html($name); ?></span>
+                        <?php if ($meta !== '') : ?><span class="mt-0.5 block text-[14px] text-muted-foreground"><?php echo esc_html($meta); ?></span><?php endif; ?>
                     </figcaption>
                 </figure>
             <?php endforeach; ?>

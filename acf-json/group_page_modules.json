@@ -341,6 +341,33 @@
                             "ui": 0,
                             "multiple": 0,
                             "allow_null": 0
+                        },
+                        {
+                            "key": "field_kmg_hero_highlights",
+                            "label": "Hero Highlights (Feature Boxes)",
+                            "name": "highlights",
+                            "type": "repeater",
+                            "instructions": "Optional feature boxes below the hero description. Leave empty to auto-format dash lines (- Title: Text) from Description.",
+                            "required": 0,
+                            "layout": "table",
+                            "button_label": "Add Highlight Box",
+                            "sub_fields": [
+                                {
+                                    "key": "field_kmg_hero_hl_title",
+                                    "label": "Title",
+                                    "name": "title",
+                                    "type": "text",
+                                    "required": 0
+                                },
+                                {
+                                    "key": "field_kmg_hero_hl_desc",
+                                    "label": "Description",
+                                    "name": "description",
+                                    "type": "textarea",
+                                    "rows": 2,
+                                    "required": 1
+                                }
+                            ]
                         }
                     ],
                     "min": "",
@@ -1481,7 +1508,7 @@
                                 },
                                 {
                                     "key": "field_comp_m_en",
-                                    "label": "Waklert",
+                                    "label": "Column 2 Value",
                                     "name": "modafinil",
                                     "aria-label": "",
                                     "type": "text",
@@ -1502,7 +1529,7 @@
                                 },
                                 {
                                     "key": "field_comp_c_en",
-                                    "label": "Coffee",
+                                    "label": "Column 3 Value",
                                     "name": "coffee",
                                     "aria-label": "",
                                     "type": "text",
@@ -1523,7 +1550,7 @@
                                 },
                                 {
                                     "key": "field_comp_e_en",
-                                    "label": "Energy Drink",
+                                    "label": "Column 4 Value",
                                     "name": "energy",
                                     "aria-label": "",
                                     "type": "text",
@@ -1546,10 +1573,10 @@
                         },
                         {
                             "key": "field_kmg_cmp_c0",
-                            "label": "Column Heading - Feature",
+                            "label": "Column 1 Heading (Far Left - Purple)",
                             "name": "col_feature_label",
                             "type": "text",
-                            "instructions": "",
+                            "instructions": "Far-left purple column heading (e.g. Feature).",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -1562,10 +1589,10 @@
                         },
                         {
                             "key": "field_kmg_cmp_c1",
-                            "label": "Column Heading - Highlighted",
+                            "label": "Column 2 Heading",
                             "name": "col_1_label",
                             "type": "text",
-                            "instructions": "Maps to the modafinil value in each row.",
+                            "instructions": "Heading for Column 2 (maps to Column 2 Value in each row).",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -1578,7 +1605,7 @@
                         },
                         {
                             "key": "field_kmg_cmp_c1b",
-                            "label": "Highlighted Column Badge",
+                            "label": "Column 2 Optional Badge",
                             "name": "col_1_badge",
                             "type": "text",
                             "instructions": "",
@@ -1594,10 +1621,10 @@
                         },
                         {
                             "key": "field_kmg_cmp_c2",
-                            "label": "Column Heading - Second",
+                            "label": "Column 3 Heading",
                             "name": "col_2_label",
                             "type": "text",
-                            "instructions": "Maps to the coffee value.",
+                            "instructions": "Heading for Column 3 (maps to Column 3 Value in each row).",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -1610,10 +1637,10 @@
                         },
                         {
                             "key": "field_kmg_cmp_c3",
-                            "label": "Column Heading - Third",
+                            "label": "Column 4 Heading",
                             "name": "col_3_label",
                             "type": "text",
-                            "instructions": "Maps to the energy value.",
+                            "instructions": "Heading for Column 4 (maps to Column 4 Value in each row).",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
