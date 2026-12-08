@@ -985,7 +985,7 @@ details .prose > :last-child {
 }
 
 /* Images & Captions */
-.prose img {
+.prose img:not(.emoji):not(.wp-smiley) {
   border-radius: var(--radius-xl);
   border: 1px solid var(--color-border);
   margin-top: 2em;
@@ -993,6 +993,23 @@ details .prose > :last-child {
   height: auto;
   max-width: 100%;
   box-shadow: var(--shadow-card);
+}
+
+/* Keep WordPress Twemoji / smiley images inline at 1em instead of inheriting block/border rules */
+img.emoji,
+img.wp-smiley,
+.prose img.emoji,
+.prose img.wp-smiley {
+  display: inline !important;
+  border: none !important;
+  box-shadow: none !important;
+  height: 1em !important;
+  width: 1em !important;
+  margin: 0 0.07em !important;
+  vertical-align: -0.1em !important;
+  background: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
 }
 
 .prose figcaption {
@@ -2637,4 +2654,41 @@ body.single-product #main .kmg-product-prose p {
 @media (min-width: 768px) {
   .kmg-product-description { padding-bottom: 2rem; }
   .kmg-product-description + [data-testid="faqs"] { padding-top: 2rem; }
+}
+
+/* Global responsive content table wrapper and mobile swipe hint */
+.kmg-table-scroll-outer {
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+}
+.kmg-table-scroll-outer > .table-wrapper {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+.kmg-table-scroll-hint {
+  display: none;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.375rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-muted-foreground);
+}
+.kmg-table-scroll-outer.is-scrollable .kmg-table-scroll-hint {
+  display: flex;
+}
+.kmg-table-scroll-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid rgba(233, 228, 243, 0.85);
+  border-radius: 1.25rem;
+  background-color: #ffffff;
+}
+.kmg-table-scroll-wrapper table {
+  width: 100%;
+  min-width: 100%;
+  margin: 0;
+  border-collapse: collapse;
 }

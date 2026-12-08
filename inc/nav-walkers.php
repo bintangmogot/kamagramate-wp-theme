@@ -24,12 +24,15 @@ function kmg_menu_product_data($item): ?array {
     if (!$product) {
         return null;
     }
-    $price = $product->is_type('variable') ? $product->get_variation_price('min', true) : $product->get_price();
+    $price   = $product->is_type('variable') ? $product->get_variation_price('min', true) : $product->get_price();
+    $summary = function_exists('waklert_get_product_review_summary') ? waklert_get_product_review_summary($product->get_id()) : [];
     return [
-        'image'      => get_the_post_thumbnail_url($product->get_id(), 'woocommerce_thumbnail'),
-        'subtitle'   => function_exists('get_field') ? (string) get_field('product_active_ingredient', $product->get_id()) : '',
-        'badge'      => function_exists('get_field') ? (string) get_field('product_badge', $product->get_id()) : '',
-        'price_html' => $price !== '' ? wc_price((float) $price) : '',
+        'image'          => get_the_post_thumbnail_url($product->get_id(), 'woocommerce_thumbnail'),
+        'subtitle'       => function_exists('get_field') ? (string) get_field('product_active_ingredient', $product->get_id()) : '',
+        'badge'          => function_exists('get_field') ? (string) get_field('product_badge', $product->get_id()) : '',
+        'price_html'     => $price !== '' ? wc_price((float) $price) : '',
+        'review_count'   => (int) ($summary['review_count'] ?? 0),
+        'average_rating' => isset($summary['average_rating']) ? (float) $summary['average_rating'] : 0.0,
     ];
 }
 
@@ -113,6 +116,13 @@ class Waklert_Desktop_Nav_Walker extends Walker_Nav_Menu {
         }
         $output .= '</span>';
         if ($product) {
+            if ($product['review_count'] > 0 && function_exists('kmg_rating_stars')) {
+                $output .= '<span class="mt-0.5 flex items-center gap-1.5 text-[12px] text-muted-foreground">'
+                    . kmg_rating_stars($product['average_rating'], 'h-3 w-3')
+                    . '<span class="font-semibold text-ink">' . esc_html(number_format($product['average_rating'], 1)) . '</span>'
+                    . '<span>(' . esc_html((string) $product['review_count']) . ')</span>'
+                    . '</span>';
+            }
             $output .= '<span class="mt-0.5 flex items-center justify-between gap-2 text-[13px] text-muted-foreground"><span class="truncate">' . esc_html($product['subtitle']) . '</span><span class="shrink-0 font-semibold text-ink">' . wp_kses_post($product['price_html']) . '</span></span>';
         } elseif (trim((string) $item->description) !== '') {
             $output .= '<span class="mt-0.5 block truncate text-[13px] text-muted-foreground">' . esc_html($item->description) . '</span>';
@@ -171,6 +181,13 @@ class Waklert_Mobile_Nav_Walker extends Walker_Nav_Menu {
             $output .= kmg_glyph('arrow-up-right', 'h-4 w-4 text-primary');
         }
         $output .= '</span><span class="min-w-0 flex-1"><span class="block truncate text-[15px] font-semibold text-ink">' . esc_html($item->title) . '</span>';
+        if ($product && $product['review_count'] > 0 && function_exists('kmg_rating_stars')) {
+            $output .= '<span class="mt-0.5 flex items-center gap-1.5 text-[12px] text-muted-foreground">'
+                . kmg_rating_stars($product['average_rating'], 'h-3 w-3')
+                . '<span class="font-semibold text-ink">' . esc_html(number_format($product['average_rating'], 1)) . '</span>'
+                . '<span>(' . esc_html((string) $product['review_count']) . ')</span>'
+                . '</span>';
+        }
         if ($product && $product['price_html'] !== '') {
             $output .= '<span class="block text-[13px] text-muted-foreground">' . wp_kses_post($product['price_html']) . '</span>';
         }

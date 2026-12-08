@@ -3087,6 +3087,164 @@
             "append": ""
         },
         {
+            "key": "field_kmg_co_acc_9",
+            "label": "Order Emails",
+            "name": "",
+            "aria-label": "",
+            "type": "accordion",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "open": 0,
+            "multi_expand": 1,
+            "endpoint": 0
+        },
+        {
+            "key": "field_kmg_co_email_header_tagline",
+            "label": "Email Header Tagline",
+            "name": "email_header_tagline",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Subtitle shown beneath the logo in customer order emails. Leave empty to hide.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_kmg_co_email_on_hold_intro",
+            "label": "On-Hold Email Intro (Bank Transfer)",
+            "name": "email_on_hold_intro",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Opening paragraph in the Awaiting Bank Transfer email. Placeholders: {first_name}, {order}. Leave empty to hide.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_kmg_co_email_on_hold_instruction",
+            "label": "On-Hold Email Bank Transfer Instruction",
+            "name": "email_on_hold_instruction",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Instruction line shown above the bank details card. Placeholders: {total}, {email}. Leave empty to hide.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_kmg_co_email_on_hold_warning",
+            "label": "On-Hold Email Transfer Reference Notice",
+            "name": "email_on_hold_warning",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Highlighted reference reminder inside the bank details box. Placeholder: {order}. Leave empty to hide.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "rows": 2,
+            "new_lines": ""
+        },
+        {
+            "key": "field_kmg_co_email_processing_intro",
+            "label": "Processing Email Intro (Payment Confirmed)",
+            "name": "email_processing_intro",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Opening paragraph in the Payment Confirmed / Processing email. Placeholders: {first_name}, {order}. Leave empty to hide.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_kmg_co_email_footer_shipping",
+            "label": "Email Footer Shipping Note",
+            "name": "email_footer_shipping",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Reassurance line shown at the bottom of customer emails. Leave empty to hide.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_kmg_co_email_footer_rights",
+            "label": "Email Footer Copyright Line",
+            "name": "email_footer_rights",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Footer copyright text. Placeholders: {year}, {site}. Leave empty to hide.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
             "key": "field_kmg_co_acc_end",
             "label": "End",
             "name": "",
@@ -3126,5 +3284,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1793981772
+    "modified": 1796715724
 }

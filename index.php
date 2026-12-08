@@ -58,6 +58,9 @@ if (is_home() && $has_modules) {
     while (have_rows('modules', $blog_page_id)) {
         the_row();
         $layout = get_row_layout();
+        if (!kmg_should_render_module($layout)) {
+            continue;
+        }
         if ($layout === 'posts_grid' || $layout === 'blog_grid') {
             modmy_render_blog_loop();
             $rendered = true;

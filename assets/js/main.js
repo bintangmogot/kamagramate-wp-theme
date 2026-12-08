@@ -94,10 +94,28 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Automatic Table Enhancer for WYSIWYG Content
-    document.querySelectorAll('.prose table').forEach((table) => {
-        // 1. Promote first row to <thead> if missing
-        if (!table.querySelector('thead')) {
+    // Automatic Table Enhancer for WYSIWYG, Blog, Category, and Product Content
+    const contentTables = document.querySelectorAll(
+        '.prose table, .entry-content table, .term-description table, .woocommerce-product-details__short-description table'
+    );
+    const scrollContainers = [];
+
+    contentTables.forEach((table) => {
+        if (
+            table.classList.contains('shop_table') ||
+            table.classList.contains('woocommerce-checkout-review-order-table') ||
+            table.classList.contains('woocommerce-table--order-details') ||
+            table.classList.contains('variations') ||
+            table.closest('.gform_wrapper') ||
+            table.closest('.shop_table')
+        ) {
+            return;
+        }
+
+        const isProseTable = Boolean(table.closest('.prose'));
+
+        // 1. Promote first row to <thead> if missing (prose tables)
+        if (isProseTable && !table.querySelector('thead')) {
             const firstRow = table.querySelector('tbody tr:first-child, tr:first-child');
             if (firstRow) {
                 const thead = document.createElement('thead');
@@ -106,15 +124,35 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
 
-        // 2. Wrap standalone tables in a responsive scroll container
-        if (!table.parentElement.classList.contains('table-wrapper') && !table.closest('figure.wp-block-table')) {
-            const wrapper = document.createElement('div');
-            wrapper.className = 'table-wrapper';
-            table.parentNode.insertBefore(wrapper, table);
-            wrapper.appendChild(table);
+        // 2. Wrap standalone tables in a responsive scroll container + mobile swipe hint
+        let scroller = table.closest('.table-wrapper, .kmg-table-scroll-wrapper, figure.wp-block-table');
+        if (!scroller) {
+            scroller = document.createElement('div');
+            scroller.className = isProseTable ? 'table-wrapper' : 'kmg-table-scroll-wrapper';
+            table.parentNode.insertBefore(scroller, table);
+            scroller.appendChild(table);
+        }
+
+        let outer = scroller.closest('.kmg-table-scroll-outer');
+        if (!outer && scroller.parentNode) {
+            outer = document.createElement('div');
+            outer.className = 'kmg-table-scroll-outer';
+            const hint = document.createElement('div');
+            hint.className = 'kmg-table-scroll-hint';
+            hint.setAttribute('aria-hidden', 'true');
+            hint.textContent = 'Swipe horizontally to view full table';
+            scroller.parentNode.insertBefore(outer, scroller);
+            outer.appendChild(hint);
+            outer.appendChild(scroller);
+        }
+        if (outer) {
+            scrollContainers.push({ outer, scroller });
         }
 
         // 3. Highlight featured product column in comparison tables
+        if (!isProseTable) {
+            return;
+        }
         const headerCells = table.querySelectorAll('thead th, thead td');
         if (headerCells.length >= 2) {
             let highlightIdx = -1;
@@ -130,11 +168,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
             }
 
-            // Fallback: check if any header contains 'waklert' or 'recommended'
+            // Fallback: check if any header contains 'kamagra' or 'recommended'
             if (highlightIdx === -1) {
                 headerCells.forEach((th, idx) => {
                     const txt = th.textContent.trim().toLowerCase();
-                    if (idx > 0 && (txt.includes('waklert') || txt.includes('recommended'))) {
+                    if (idx > 0 && (txt.includes('kamagra') || txt.includes('recommended'))) {
                         highlightIdx = idx;
                     }
                 });
@@ -154,6 +192,17 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
     });
+
+    if (scrollContainers.length) {
+        const updateScrollHints = () => {
+            scrollContainers.forEach(({ outer, scroller }) => {
+                const canScroll = scroller.scrollWidth > scroller.clientWidth + 4;
+                outer.classList.toggle('is-scrollable', canScroll);
+            });
+        };
+        updateScrollHints();
+        window.addEventListener('resize', updateScrollHints, { passive: true });
+    }
 
     // Support Email Click Helper: Copies email address as a reliable backup when mailto link is clicked
     document.querySelectorAll('a[data-support-email]').forEach((link) => {

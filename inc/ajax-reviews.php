@@ -57,3 +57,29 @@ function waklert_submit_product_review_ajax() {
 
 add_action('wp_ajax_waklert_submit_product_review', 'waklert_submit_product_review_ajax');
 add_action('wp_ajax_nopriv_waklert_submit_product_review', 'waklert_submit_product_review_ajax');
+
+/**
+ * Purge LiteSpeed and page caches automatically whenever a Review post is
+ * published, updated (including ACF fields), unpublished, or deleted so
+ * product star averages and review lists refresh immediately.
+ */
+function kmg_purge_cache_for_review($post_id) {
+    if (!$post_id || wp_is_post_revision($post_id) || wp_is_post_autosave($post_id)) {
+        return;
+    }
+    if (get_post_type($post_id) !== 'review') {
+        return;
+    }
+    do_action('litespeed_purge_all');
+}
+
+add_action('acf/save_post', 'kmg_purge_cache_for_review', 30);
+add_action('before_delete_post', 'kmg_purge_cache_for_review', 10);
+add_action('transition_post_status', function ($new_status, $old_status, $post) {
+    if (!$post instanceof WP_Post || $post->post_type !== 'review') {
+        return;
+    }
+    if ($new_status === 'publish' || $old_status === 'publish') {
+        do_action('litespeed_purge_all');
+    }
+}, 10, 3);

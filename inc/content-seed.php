@@ -8,7 +8,7 @@
  * whenever a default is added or changed, so the seeder runs once more on the next page load.
  */
 
-const KMG_CONTENT_SEED_VERSION = '20261208_steven_revisions_v2';
+const KMG_CONTENT_SEED_VERSION = '20261208_parity_emails_v1';
 
 /** Default value of every Checkout & Emails field: field name => [ACF field key, value]. */
 function kmg_option_defaults(): array {
@@ -68,6 +68,13 @@ function kmg_option_defaults(): array {
         "thankyou_shipping_badge" => ["field_kmg_co_thankyou_shipping_badge", "AusPost Express"],
         "thankyou_shop_button" => ["field_kmg_co_thankyou_shop_button", "Return to Shop Homepage"],
         "thankyou_shop_url" => ["field_kmg_co_thankyou_shop_url", "/"],
+        "email_header_tagline" => ["field_kmg_co_email_header_tagline", "Genuine ED Treatments Delivered Across Australia"],
+        "email_on_hold_intro" => ["field_kmg_co_email_on_hold_intro", "Hi {first_name}, thank you for your order #{order}. Your order is reserved and awaiting your direct bank transfer."],
+        "email_on_hold_instruction" => ["field_kmg_co_email_on_hold_instruction", "Please transfer {total} using the Australian bank details below, then email your payment receipt to {email} for fast express dispatch."],
+        "email_on_hold_warning" => ["field_kmg_co_email_on_hold_warning", "Please use Order #{order} as your transfer reference. Do not mention medicine or website names in the transfer description."],
+        "email_processing_intro" => ["field_kmg_co_email_processing_intro", "Hi {first_name}, your payment for order #{order} has been confirmed. Our dispatch team is now preparing your order in plain, unbranded packaging."],
+        "email_footer_shipping" => ["field_kmg_co_email_footer_shipping", "Dispatched in plain, unbranded Australia Post Express satchels with online tracking."],
+        "email_footer_rights" => ["field_kmg_co_email_footer_rights", "Copyright {year} {site}. All rights reserved."],
         "product_no_reviews_text" => ["field_waklert_product_no_reviews_text", "Be the first to review"],
         "product_reviews_heading" => ["field_kmg_pdp_rev_h", "Customer reviews for {product}"],
     ];

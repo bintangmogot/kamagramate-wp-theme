@@ -24,6 +24,27 @@
                     "display": "block",
                     "sub_fields": [
                         {
+                            "key": "field_kmg_hide_product_summary",
+                            "label": "Hide this section",
+                            "name": "hide_module",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "Turn on to temporarily hide this section on the live site without deleting its content.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "Hide this section from visitors",
+                            "default_value": 0,
+                            "allow_in_bindings": 0,
+                            "ui_on_text": "Hidden",
+                            "ui_off_text": "Visible",
+                            "ui": 1
+                        },
+                        {
                             "key": "field_wa_product_summary_content",
                             "label": "Content",
                             "name": "content",
@@ -54,6 +75,27 @@
                     "display": "block",
                     "sub_fields": [
                         {
+                            "key": "field_kmg_hide_product_description",
+                            "label": "Hide this section",
+                            "name": "hide_module",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "Turn on to temporarily hide this section on the live site without deleting its content.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "Hide this section from visitors",
+                            "default_value": 0,
+                            "allow_in_bindings": 0,
+                            "ui_on_text": "Hidden",
+                            "ui_off_text": "Visible",
+                            "ui": 1
+                        },
+                        {
                             "key": "field_wa_product_description_content",
                             "label": "Content",
                             "name": "content",
@@ -83,6 +125,27 @@
                     "label": "Hero Section",
                     "display": "block",
                     "sub_fields": [
+                        {
+                            "key": "field_kmg_hide_hero_section",
+                            "label": "Hide this section",
+                            "name": "hide_module",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "Turn on to temporarily hide this section on the live site without deleting its content.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "Hide this section from visitors",
+                            "default_value": 0,
+                            "allow_in_bindings": 0,
+                            "ui_on_text": "Hidden",
+                            "ui_off_text": "Visible",
+                            "ui": 1
+                        },
                         {
                             "key": "field_hero_bg",
                             "label": "Hero Image (Right Column)",
@@ -319,6 +382,27 @@
                     "display": "block",
                     "sub_fields": [
                         {
+                            "key": "field_kmg_hide_trust_strip",
+                            "label": "Hide this section",
+                            "name": "hide_module",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "Turn on to temporarily hide this section on the live site without deleting its content.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "Hide this section from visitors",
+                            "default_value": 0,
+                            "allow_in_bindings": 0,
+                            "ui_on_text": "Hidden",
+                            "ui_off_text": "Visible",
+                            "ui": 1
+                        },
+                        {
                             "key": "field_ts_badges",
                             "label": "Trust Badges",
                             "name": "badges",
@@ -510,6 +594,27 @@
                     "display": "block",
                     "sub_fields": [
                         {
+                            "key": "field_kmg_hide_featured_products",
+                            "label": "Hide this section",
+                            "name": "hide_module",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "Turn on to temporarily hide this section on the live site without deleting its content.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "Hide this section from visitors",
+                            "default_value": 0,
+                            "allow_in_bindings": 0,
+                            "ui_on_text": "Hidden",
+                            "ui_off_text": "Visible",
+                            "ui": 1
+                        },
+                        {
                             "key": "field_fp_tag_en",
                             "label": "Subheading",
                             "name": "subheading",
@@ -662,6 +767,27 @@
                     "label": "Why Choose Us / Benefit Cards",
                     "display": "block",
                     "sub_fields": [
+                        {
+                            "key": "field_kmg_hide_why_choose_us",
+                            "label": "Hide this section",
+                            "name": "hide_module",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "Turn on to temporarily hide this section on the live site without deleting its content.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "Hide this section from visitors",
+                            "default_value": 0,
+                            "allow_in_bindings": 0,
+                            "ui_on_text": "Hidden",
+                            "ui_off_text": "Visible",
+                            "ui": 1
+                        },
                         {
                             "key": "field_wcu_tag_en",
                             "label": "Tag",
@@ -891,6 +1017,27 @@
                     "display": "block",
                     "sub_fields": [
                         {
+                            "key": "field_kmg_hide_reviews_carousel",
+                            "label": "Hide this section",
+                            "name": "hide_module",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "Turn on to temporarily hide this section on the live site without deleting its content.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "Hide this section from visitors",
+                            "default_value": 0,
+                            "allow_in_bindings": 0,
+                            "ui_on_text": "Hidden",
+                            "ui_off_text": "Visible",
+                            "ui": 1
+                        },
+                        {
                             "key": "field_rc_title_en",
                             "label": "Title",
                             "name": "title",
@@ -1015,6 +1162,27 @@
                     "label": "FAQs",
                     "display": "block",
                     "sub_fields": [
+                        {
+                            "key": "field_kmg_hide_faqs",
+                            "label": "Hide this section",
+                            "name": "hide_module",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "Turn on to temporarily hide this section on the live site without deleting its content.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "Hide this section from visitors",
+                            "default_value": 0,
+                            "allow_in_bindings": 0,
+                            "ui_on_text": "Hidden",
+                            "ui_off_text": "Visible",
+                            "ui": 1
+                        },
                         {
                             "key": "field_faq_show_eyebrow",
                             "label": "Show Eyebrow",
@@ -1227,6 +1395,27 @@
                     "display": "block",
                     "sub_fields": [
                         {
+                            "key": "field_kmg_hide_cta",
+                            "label": "Hide this section",
+                            "name": "hide_module",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "Turn on to temporarily hide this section on the live site without deleting its content.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "Hide this section from visitors",
+                            "default_value": 0,
+                            "allow_in_bindings": 0,
+                            "ui_on_text": "Hidden",
+                            "ui_off_text": "Visible",
+                            "ui": 1
+                        },
+                        {
                             "key": "field_cta_title_en",
                             "label": "Title",
                             "name": "title",
@@ -1343,6 +1532,27 @@
                     "label": "Comparison Table",
                     "display": "block",
                     "sub_fields": [
+                        {
+                            "key": "field_kmg_hide_comparison",
+                            "label": "Hide this section",
+                            "name": "hide_module",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "Turn on to temporarily hide this section on the live site without deleting its content.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "Hide this section from visitors",
+                            "default_value": 0,
+                            "allow_in_bindings": 0,
+                            "ui_on_text": "Hidden",
+                            "ui_off_text": "Visible",
+                            "ui": 1
+                        },
                         {
                             "key": "field_comp_tag_en",
                             "label": "Tag",
@@ -1617,6 +1827,27 @@
                     "display": "block",
                     "sub_fields": [
                         {
+                            "key": "field_kmg_hide_how_to_order",
+                            "label": "Hide this section",
+                            "name": "hide_module",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "Turn on to temporarily hide this section on the live site without deleting its content.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "Hide this section from visitors",
+                            "default_value": 0,
+                            "allow_in_bindings": 0,
+                            "ui_on_text": "Hidden",
+                            "ui_off_text": "Visible",
+                            "ui": 1
+                        },
+                        {
                             "key": "field_hto_tag_en",
                             "label": "Tag",
                             "name": "tag",
@@ -1845,6 +2076,27 @@
                     "display": "block",
                     "sub_fields": [
                         {
+                            "key": "field_kmg_hide_delivery_cities",
+                            "label": "Hide this section",
+                            "name": "hide_module",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "Turn on to temporarily hide this section on the live site without deleting its content.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "Hide this section from visitors",
+                            "default_value": 0,
+                            "allow_in_bindings": 0,
+                            "ui_on_text": "Hidden",
+                            "ui_off_text": "Visible",
+                            "ui": 1
+                        },
+                        {
                             "key": "field_dc_title_en",
                             "label": "Title",
                             "name": "title",
@@ -1923,6 +2175,27 @@
                     "label": "City Section",
                     "display": "block",
                     "sub_fields": [
+                        {
+                            "key": "field_kmg_hide_city_section",
+                            "label": "Hide this section",
+                            "name": "hide_module",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "Turn on to temporarily hide this section on the live site without deleting its content.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "Hide this section from visitors",
+                            "default_value": 0,
+                            "allow_in_bindings": 0,
+                            "ui_on_text": "Hidden",
+                            "ui_off_text": "Visible",
+                            "ui": 1
+                        },
                         {
                             "key": "field_cs_theme_style",
                             "label": "Theme Style",
@@ -2106,6 +2379,27 @@
                     "display": "block",
                     "sub_fields": [
                         {
+                            "key": "field_kmg_hide_about_intro",
+                            "label": "Hide this section",
+                            "name": "hide_module",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "Turn on to temporarily hide this section on the live site without deleting its content.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "Hide this section from visitors",
+                            "default_value": 0,
+                            "allow_in_bindings": 0,
+                            "ui_on_text": "Hidden",
+                            "ui_off_text": "Visible",
+                            "ui": 1
+                        },
+                        {
                             "key": "field_3e7787969b6a4",
                             "label": "Tag",
                             "name": "tag",
@@ -2134,6 +2428,27 @@
                     "label": "About Mission & Vision",
                     "display": "block",
                     "sub_fields": [
+                        {
+                            "key": "field_kmg_hide_about_mission",
+                            "label": "Hide this section",
+                            "name": "hide_module",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "Turn on to temporarily hide this section on the live site without deleting its content.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "Hide this section from visitors",
+                            "default_value": 0,
+                            "allow_in_bindings": 0,
+                            "ui_on_text": "Hidden",
+                            "ui_off_text": "Visible",
+                            "ui": 1
+                        },
                         {
                             "key": "field_5acecaf188104",
                             "label": "Mission Heading",
@@ -2313,6 +2628,27 @@
                     "display": "block",
                     "sub_fields": [
                         {
+                            "key": "field_kmg_hide_about_products",
+                            "label": "Hide this section",
+                            "name": "hide_module",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "Turn on to temporarily hide this section on the live site without deleting its content.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "Hide this section from visitors",
+                            "default_value": 0,
+                            "allow_in_bindings": 0,
+                            "ui_on_text": "Hidden",
+                            "ui_off_text": "Visible",
+                            "ui": 1
+                        },
+                        {
                             "key": "field_7d1f064846a34",
                             "label": "Heading",
                             "name": "heading",
@@ -2357,6 +2693,27 @@
                     "label": "About Delivery",
                     "display": "block",
                     "sub_fields": [
+                        {
+                            "key": "field_kmg_hide_about_delivery",
+                            "label": "Hide this section",
+                            "name": "hide_module",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "Turn on to temporarily hide this section on the live site without deleting its content.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "Hide this section from visitors",
+                            "default_value": 0,
+                            "allow_in_bindings": 0,
+                            "ui_on_text": "Hidden",
+                            "ui_off_text": "Visible",
+                            "ui": 1
+                        },
                         {
                             "key": "field_0d03ea4ccab84",
                             "label": "Heading",
@@ -2499,6 +2856,27 @@
                     "label": "Contact Form & Info",
                     "display": "block",
                     "sub_fields": [
+                        {
+                            "key": "field_kmg_hide_contact",
+                            "label": "Hide this section",
+                            "name": "hide_module",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "Turn on to temporarily hide this section on the live site without deleting its content.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "Hide this section from visitors",
+                            "default_value": 0,
+                            "allow_in_bindings": 0,
+                            "ui_on_text": "Hidden",
+                            "ui_off_text": "Visible",
+                            "ui": 1
+                        },
                         {
                             "key": "field_94d2494262974",
                             "label": "Heading",
@@ -2877,6 +3255,27 @@
                     "display": "block",
                     "sub_fields": [
                         {
+                            "key": "field_kmg_hide_page_hero",
+                            "label": "Hide this section",
+                            "name": "hide_module",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "Turn on to temporarily hide this section on the live site without deleting its content.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "Hide this section from visitors",
+                            "default_value": 0,
+                            "allow_in_bindings": 0,
+                            "ui_on_text": "Hidden",
+                            "ui_off_text": "Visible",
+                            "ui": 1
+                        },
+                        {
                             "key": "field_page_hero_eyebrow_en",
                             "label": "Eyebrow / Badge",
                             "name": "eyebrow",
@@ -2926,7 +3325,29 @@
                     "name": "products_grid",
                     "label": "Products Grid",
                     "display": "block",
-                    "sub_fields": []
+                    "sub_fields": [
+                        {
+                            "key": "field_kmg_hide_products_grid",
+                            "label": "Hide this section",
+                            "name": "hide_module",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "Turn on to temporarily hide this section on the live site without deleting its content.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "Hide this section from visitors",
+                            "default_value": 0,
+                            "allow_in_bindings": 0,
+                            "ui_on_text": "Hidden",
+                            "ui_off_text": "Visible",
+                            "ui": 1
+                        }
+                    ]
                 },
                 "layout_product_guide": {
                     "key": "layout_product_guide",
@@ -2934,6 +3355,27 @@
                     "label": "Product Guide",
                     "display": "block",
                     "sub_fields": [
+                        {
+                            "key": "field_kmg_hide_product_guide",
+                            "label": "Hide this section",
+                            "name": "hide_module",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "Turn on to temporarily hide this section on the live site without deleting its content.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "Hide this section from visitors",
+                            "default_value": 0,
+                            "allow_in_bindings": 0,
+                            "ui_on_text": "Hidden",
+                            "ui_off_text": "Visible",
+                            "ui": 1
+                        },
                         {
                             "key": "field_product_guide_heading_en",
                             "label": "Heading",
@@ -3047,6 +3489,27 @@
                     "display": "block",
                     "sub_fields": [
                         {
+                            "key": "field_kmg_hide_seo_text",
+                            "label": "Hide this section",
+                            "name": "hide_module",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "Turn on to temporarily hide this section on the live site without deleting its content.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "Hide this section from visitors",
+                            "default_value": 0,
+                            "allow_in_bindings": 0,
+                            "ui_on_text": "Hidden",
+                            "ui_off_text": "Visible",
+                            "ui": 1
+                        },
+                        {
                             "key": "field_seo_text_content_en",
                             "label": "Content",
                             "name": "content",
@@ -3112,6 +3575,27 @@
                     "label": "Customer Reviews",
                     "display": "block",
                     "sub_fields": [
+                        {
+                            "key": "field_kmg_hide_reviews",
+                            "label": "Hide this section",
+                            "name": "hide_module",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "Turn on to temporarily hide this section on the live site without deleting its content.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "Hide this section from visitors",
+                            "default_value": 0,
+                            "allow_in_bindings": 0,
+                            "ui_on_text": "Hidden",
+                            "ui_off_text": "Visible",
+                            "ui": 1
+                        },
                         {
                             "key": "field_c1b546c89e524",
                             "label": "Heading",
@@ -3198,6 +3682,27 @@
                     "label": "Track Order",
                     "display": "block",
                     "sub_fields": [
+                        {
+                            "key": "field_kmg_hide_track_order",
+                            "label": "Hide this section",
+                            "name": "hide_module",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "Turn on to temporarily hide this section on the live site without deleting its content.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "Hide this section from visitors",
+                            "default_value": 0,
+                            "allow_in_bindings": 0,
+                            "ui_on_text": "Hidden",
+                            "ui_off_text": "Visible",
+                            "ui": 1
+                        },
                         {
                             "key": "field_to_tab_hero",
                             "label": "Hero & Intro",
@@ -3528,6 +4033,27 @@
                     "display": "block",
                     "sub_fields": [
                         {
+                            "key": "field_kmg_hide_blog_section",
+                            "label": "Hide this section",
+                            "name": "hide_module",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "Turn on to temporarily hide this section on the live site without deleting its content.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "Hide this section from visitors",
+                            "default_value": 0,
+                            "allow_in_bindings": 0,
+                            "ui_on_text": "Hidden",
+                            "ui_off_text": "Visible",
+                            "ui": 1
+                        },
+                        {
                             "key": "field_blog_sec_eyebrow",
                             "label": "Eyebrow / Badge",
                             "name": "eyebrow",
@@ -3709,6 +4235,27 @@
                     "label": "Blog Posts Grid",
                     "display": "block",
                     "sub_fields": [
+                        {
+                            "key": "field_kmg_hide_blog_grid",
+                            "label": "Hide this section",
+                            "name": "hide_module",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "Turn on to temporarily hide this section on the live site without deleting its content.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "Hide this section from visitors",
+                            "default_value": 0,
+                            "allow_in_bindings": 0,
+                            "ui_on_text": "Hidden",
+                            "ui_off_text": "Visible",
+                            "ui": 1
+                        },
                         {
                             "key": "field_blog_grid_eyebrow",
                             "label": "Eyebrow / Badge",
@@ -3892,6 +4439,27 @@
                     "display": "block",
                     "sub_fields": [
                         {
+                            "key": "field_kmg_hide_faq_page",
+                            "label": "Hide this section",
+                            "name": "hide_module",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "Turn on to temporarily hide this section on the live site without deleting its content.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "Hide this section from visitors",
+                            "default_value": 0,
+                            "allow_in_bindings": 0,
+                            "ui_on_text": "Hidden",
+                            "ui_off_text": "Visible",
+                            "ui": 1
+                        },
+                        {
                             "key": "field_faq_2a7a6c8b5b25",
                             "label": "Eyebrow",
                             "name": "eyebrow",
@@ -4074,6 +4642,27 @@
                     "display": "block",
                     "sub_fields": [
                         {
+                            "key": "field_kmg_hide_refund_policy",
+                            "label": "Hide this section",
+                            "name": "hide_module",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "Turn on to temporarily hide this section on the live site without deleting its content.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "Hide this section from visitors",
+                            "default_value": 0,
+                            "allow_in_bindings": 0,
+                            "ui_on_text": "Hidden",
+                            "ui_off_text": "Visible",
+                            "ui": 1
+                        },
+                        {
                             "label": "Title",
                             "name": "title",
                             "type": "text",
@@ -4135,6 +4724,27 @@
                     "display": "block",
                     "sub_fields": [
                         {
+                            "key": "field_kmg_hide_privacy_policy",
+                            "label": "Hide this section",
+                            "name": "hide_module",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "Turn on to temporarily hide this section on the live site without deleting its content.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "Hide this section from visitors",
+                            "default_value": 0,
+                            "allow_in_bindings": 0,
+                            "ui_on_text": "Hidden",
+                            "ui_off_text": "Visible",
+                            "ui": 1
+                        },
+                        {
                             "label": "Title",
                             "name": "title",
                             "type": "text",
@@ -4195,6 +4805,27 @@
                     "label": "Terms of Service Page",
                     "display": "block",
                     "sub_fields": [
+                        {
+                            "key": "field_kmg_hide_terms_of_service",
+                            "label": "Hide this section",
+                            "name": "hide_module",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "Turn on to temporarily hide this section on the live site without deleting its content.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "Hide this section from visitors",
+                            "default_value": 0,
+                            "allow_in_bindings": 0,
+                            "ui_on_text": "Hidden",
+                            "ui_off_text": "Visible",
+                            "ui": 1
+                        },
                         {
                             "label": "Title",
                             "name": "title",
@@ -4299,6 +4930,27 @@
                     "display": "block",
                     "sub_fields": [
                         {
+                            "key": "field_kmg_hide_terms_contact",
+                            "label": "Hide this section",
+                            "name": "hide_module",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "Turn on to temporarily hide this section on the live site without deleting its content.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "Hide this section from visitors",
+                            "default_value": 0,
+                            "allow_in_bindings": 0,
+                            "ui_on_text": "Hidden",
+                            "ui_off_text": "Visible",
+                            "ui": 1
+                        },
+                        {
                             "key": "field_trm_cta_heading",
                             "label": "Heading",
                             "name": "heading",
@@ -4341,6 +4993,27 @@
                     "display": "block",
                     "sub_fields": [
                         {
+                            "key": "field_kmg_hide_sitemap",
+                            "label": "Hide this section",
+                            "name": "hide_module",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "Turn on to temporarily hide this section on the live site without deleting its content.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "Hide this section from visitors",
+                            "default_value": 0,
+                            "allow_in_bindings": 0,
+                            "ui_on_text": "Hidden",
+                            "ui_off_text": "Visible",
+                            "ui": 1
+                        },
+                        {
                             "label": "Title",
                             "name": "title",
                             "type": "text",
@@ -4362,6 +5035,27 @@
                     "label": "City Delivery Landing Page",
                     "display": "block",
                     "sub_fields": [
+                        {
+                            "key": "field_kmg_hide_city_delivery",
+                            "label": "Hide this section",
+                            "name": "hide_module",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "Turn on to temporarily hide this section on the live site without deleting its content.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "Hide this section from visitors",
+                            "default_value": 0,
+                            "allow_in_bindings": 0,
+                            "ui_on_text": "Hidden",
+                            "ui_off_text": "Visible",
+                            "ui": 1
+                        },
                         {
                             "label": "City Name",
                             "name": "city_name",
@@ -4467,6 +5161,27 @@
                     "label": "Dosage Guide Page",
                     "display": "block",
                     "sub_fields": [
+                        {
+                            "key": "field_kmg_hide_dosage_guide",
+                            "label": "Hide this section",
+                            "name": "hide_module",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "Turn on to temporarily hide this section on the live site without deleting its content.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "Hide this section from visitors",
+                            "default_value": 0,
+                            "allow_in_bindings": 0,
+                            "ui_on_text": "Hidden",
+                            "ui_off_text": "Visible",
+                            "ui": 1
+                        },
                         {
                             "key": "field_dsg_23787a24fc",
                             "label": "Page Badge",
@@ -4748,6 +5463,27 @@
                     "display": "block",
                     "sub_fields": [
                         {
+                            "key": "field_kmg_hide_product_faqs",
+                            "label": "Hide this section",
+                            "name": "hide_module",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "Turn on to temporarily hide this section on the live site without deleting its content.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "Hide this section from visitors",
+                            "default_value": 0,
+                            "allow_in_bindings": 0,
+                            "ui_on_text": "Hidden",
+                            "ui_off_text": "Visible",
+                            "ui": 1
+                        },
+                        {
                             "key": "field_dsg_title_en_123",
                             "label": "FAQ Title",
                             "name": "heading",
@@ -4890,6 +5626,27 @@
                     "label": "Support CTA",
                     "display": "block",
                     "sub_fields": [
+                        {
+                            "key": "field_kmg_hide_support_cta",
+                            "label": "Hide this section",
+                            "name": "hide_module",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "Turn on to temporarily hide this section on the live site without deleting its content.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "Hide this section from visitors",
+                            "default_value": 0,
+                            "allow_in_bindings": 0,
+                            "ui_on_text": "Hidden",
+                            "ui_off_text": "Visible",
+                            "ui": 1
+                        },
                         {
                             "key": "field_scta_eyebrow",
                             "label": "Small Tag / Eyebrow",
@@ -5126,6 +5883,27 @@
                     "display": "block",
                     "sub_fields": [
                         {
+                            "key": "field_kmg_hide_rich_text",
+                            "label": "Hide this section",
+                            "name": "hide_module",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "Turn on to temporarily hide this section on the live site without deleting its content.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "Hide this section from visitors",
+                            "default_value": 0,
+                            "allow_in_bindings": 0,
+                            "ui_on_text": "Hidden",
+                            "ui_off_text": "Visible",
+                            "ui": 1
+                        },
+                        {
                             "key": "field_rt_content",
                             "label": "Content",
                             "name": "content",
@@ -5182,6 +5960,27 @@
                     "label": "Legal Policy / Disclaimer",
                     "display": "block",
                     "sub_fields": [
+                        {
+                            "key": "field_kmg_hide_legal_policy",
+                            "label": "Hide this section",
+                            "name": "hide_module",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "Turn on to temporarily hide this section on the live site without deleting its content.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "Hide this section from visitors",
+                            "default_value": 0,
+                            "allow_in_bindings": 0,
+                            "ui_on_text": "Hidden",
+                            "ui_off_text": "Visible",
+                            "ui": 1
+                        },
                         {
                             "key": "field_lp_title",
                             "label": "Page Title",
@@ -5397,6 +6196,27 @@
                     "display": "block",
                     "sub_fields": [
                         {
+                            "key": "field_kmg_hide_marquee_strip",
+                            "label": "Hide this section",
+                            "name": "hide_module",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "Turn on to temporarily hide this section on the live site without deleting its content.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "Hide this section from visitors",
+                            "default_value": 0,
+                            "allow_in_bindings": 0,
+                            "ui_on_text": "Hidden",
+                            "ui_off_text": "Visible",
+                            "ui": 1
+                        },
+                        {
                             "key": "field_kmg_mq_items",
                             "label": "Items",
                             "name": "items",
@@ -5485,6 +6305,27 @@
                     "label": "Shop by Category",
                     "display": "block",
                     "sub_fields": [
+                        {
+                            "key": "field_kmg_hide_category_grid",
+                            "label": "Hide this section",
+                            "name": "hide_module",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "Turn on to temporarily hide this section on the live site without deleting its content.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "Hide this section from visitors",
+                            "default_value": 0,
+                            "allow_in_bindings": 0,
+                            "ui_on_text": "Hidden",
+                            "ui_off_text": "Visible",
+                            "ui": 1
+                        },
                         {
                             "key": "field_kmg_cg_eb",
                             "label": "Eyebrow",
@@ -5600,6 +6441,27 @@
                     "label": "Condition / Quick Links",
                     "display": "block",
                     "sub_fields": [
+                        {
+                            "key": "field_kmg_hide_condition_links",
+                            "label": "Hide this section",
+                            "name": "hide_module",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "Turn on to temporarily hide this section on the live site without deleting its content.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "Hide this section from visitors",
+                            "default_value": 0,
+                            "allow_in_bindings": 0,
+                            "ui_on_text": "Hidden",
+                            "ui_off_text": "Visible",
+                            "ui": 1
+                        },
                         {
                             "key": "field_kmg_cl_eb",
                             "label": "Eyebrow",
@@ -5803,6 +6665,27 @@
                     "label": "Guarantees & Fact Check (Dark)",
                     "display": "block",
                     "sub_fields": [
+                        {
+                            "key": "field_kmg_hide_guarantees",
+                            "label": "Hide this section",
+                            "name": "hide_module",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "Turn on to temporarily hide this section on the live site without deleting its content.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "Hide this section from visitors",
+                            "default_value": 0,
+                            "allow_in_bindings": 0,
+                            "ui_on_text": "Hidden",
+                            "ui_off_text": "Visible",
+                            "ui": 1
+                        },
                         {
                             "key": "field_kmg_gu_eb",
                             "label": "Eyebrow",
@@ -6062,6 +6945,27 @@
                     "display": "block",
                     "sub_fields": [
                         {
+                            "key": "field_kmg_hide_audience_grid",
+                            "label": "Hide this section",
+                            "name": "hide_module",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "Turn on to temporarily hide this section on the live site without deleting its content.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "Hide this section from visitors",
+                            "default_value": 0,
+                            "allow_in_bindings": 0,
+                            "ui_on_text": "Hidden",
+                            "ui_off_text": "Visible",
+                            "ui": 1
+                        },
+                        {
                             "key": "field_kmg_au_eb",
                             "label": "Eyebrow",
                             "name": "eyebrow",
@@ -6192,6 +7096,27 @@
                     "display": "block",
                     "sub_fields": [
                         {
+                            "key": "field_kmg_hide_popular_searches",
+                            "label": "Hide this section",
+                            "name": "hide_module",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "Turn on to temporarily hide this section on the live site without deleting its content.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "Hide this section from visitors",
+                            "default_value": 0,
+                            "allow_in_bindings": 0,
+                            "ui_on_text": "Hidden",
+                            "ui_off_text": "Visible",
+                            "ui": 1
+                        },
+                        {
                             "key": "field_kmg_ps_ti",
                             "label": "Heading",
                             "name": "title",
@@ -6305,6 +7230,6 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1792805952,
+    "modified": 1796715724,
     "local_file": "C:laragonwwwwaklertaustralia.com/wp-content/themes/waklertaustralia.com-wp/acf-json/group_page_modules.json"
 }

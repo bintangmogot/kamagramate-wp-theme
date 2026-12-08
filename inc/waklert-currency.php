@@ -8,10 +8,16 @@
 
 defined('ABSPATH') || exit;
 
-// 1. Ensure WooCommerce currency symbol is strictly '$' without 'A'
+// 1. Ensure WooCommerce currency symbol is strictly '$' without 'A', and trim trailing .00 on whole-dollar amounts
 add_filter('woocommerce_currency_symbol', function ($currency_symbol, $currency) {
     return '$';
 }, 999, 2);
+
+add_filter('wc_get_price_decimals', function () {
+    return 2;
+}, 999);
+
+add_filter('woocommerce_price_trim_zeros', '__return_true', 999);
 
 add_filter('formatted_woocommerce_price', function ($formatted_price, $price, $decimals, $decimal_separator, $thousand_separator, $original_price) {
     return str_replace(array('A$', 'A&#36;', 'A&dollar;'), '$', $formatted_price);
