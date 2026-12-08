@@ -8,7 +8,7 @@
  * whenever a default is added or changed, so the seeder runs once more on the next page load.
  */
 
-const KMG_CONTENT_SEED_VERSION = '20261208_parity_emails_v1';
+const KMG_CONTENT_SEED_VERSION = '20261208_parity_emails_v2';
 
 /** Default value of every Checkout & Emails field: field name => [ACF field key, value]. */
 function kmg_option_defaults(): array {
@@ -73,6 +73,11 @@ function kmg_option_defaults(): array {
         "email_on_hold_instruction" => ["field_kmg_co_email_on_hold_instruction", "Please transfer {total} using the Australian bank details below, then email your payment receipt to {email} for fast express dispatch."],
         "email_on_hold_warning" => ["field_kmg_co_email_on_hold_warning", "Please use Order #{order} as your transfer reference. Do not mention medicine or website names in the transfer description."],
         "email_processing_intro" => ["field_kmg_co_email_processing_intro", "Hi {first_name}, your payment for order #{order} has been confirmed. Our dispatch team is now preparing your order in plain, unbranded packaging."],
+        "email_completed_intro" => ["field_kmg_co_email_completed_intro", "Hi {first_name}, great news. Your order #{order} has been dispatched via Australia Post Express in plain, unbranded packaging."],
+        "email_cancelled_intro" => ["field_kmg_co_email_cancelled_intro", "Hi {first_name}, your order #{order} has been cancelled. If this was unexpected or you would like to place a new order, you can return to the store anytime or reply to this email."],
+        "email_failed_intro" => ["field_kmg_co_email_failed_intro", "Hi {first_name}, we could not complete payment for order #{order}. Your items have not been dispatched yet. You can retry payment or complete a direct bank transfer using the link below."],
+        "email_refunded_intro" => ["field_kmg_co_email_refunded_intro", "Hi {first_name}, your order #{order} has been refunded. Depending on your bank, funds typically appear back in your account within 1-3 business days."],
+        "email_note_intro" => ["field_kmg_co_email_note_intro", "Hi {first_name}, a new update has been added to your order #{order}:"],
         "email_footer_shipping" => ["field_kmg_co_email_footer_shipping", "Dispatched in plain, unbranded Australia Post Express satchels with online tracking."],
         "email_footer_rights" => ["field_kmg_co_email_footer_rights", "Copyright {year} {site}. All rights reserved."],
         "product_no_reviews_text" => ["field_waklert_product_no_reviews_text", "Be the first to review"],

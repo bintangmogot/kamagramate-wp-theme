@@ -3205,6 +3205,106 @@
             "new_lines": ""
         },
         {
+            "key": "field_kmg_co_email_completed_intro",
+            "label": "Completed / Dispatched Email Intro",
+            "name": "email_completed_intro",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Opening paragraph in the Order Completed / Dispatched email. Placeholders: {first_name}, {order}. Leave empty to hide.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_kmg_co_email_cancelled_intro",
+            "label": "Cancelled Order Email Intro",
+            "name": "email_cancelled_intro",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Opening paragraph in the Cancelled Order email. Placeholders: {first_name}, {order}. Leave empty to hide.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_kmg_co_email_failed_intro",
+            "label": "Failed Order Email Intro",
+            "name": "email_failed_intro",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Opening paragraph in the Failed Order email. Placeholders: {first_name}, {order}. Leave empty to hide.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_kmg_co_email_refunded_intro",
+            "label": "Refunded Order Email Intro",
+            "name": "email_refunded_intro",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Opening paragraph in the Refunded Order email. Placeholders: {first_name}, {order}. Leave empty to hide.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_kmg_co_email_note_intro",
+            "label": "Customer Note Email Intro (Tracking / Updates)",
+            "name": "email_note_intro",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Opening line shown above the order note box when sending tracking numbers or updates. Placeholders: {first_name}, {order}. Leave empty to hide.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "rows": 2,
+            "new_lines": ""
+        },
+        {
             "key": "field_kmg_co_email_footer_shipping",
             "label": "Email Footer Shipping Note",
             "name": "email_footer_shipping",
@@ -3284,5 +3384,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1796715724
+    "modified": 1796726998
 }
