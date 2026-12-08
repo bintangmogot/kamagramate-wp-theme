@@ -1,137 +1,108 @@
 <?php
 /**
- * Module: Delivery Cities (Shipping Across Australia)
- * Follows the colorful card design rules:
- * - Multi-color vibrant vector icons
- * - 2-tone card structure (White card with navy/sky accents & green ETA tags)
- * - Dashed borders
- * - Patterned gradient background
- * - Lift & arrow animations
+ * Module: Delivery Cities
+ * Every visible text element comes from ACF; blank fields are hidden.
  */
 
-$tag = "Australia-wide Delivery";
-$heading = get_sub_field('title') ?: "Delivery Across Australia";
-$desc = get_sub_field('description') ?: "Express domestic shipping with full Australia Post tracking to all metro cities and regional hubs.";
-
+$tag          = trim((string) get_sub_field('tag'));
+$heading      = trim((string) get_sub_field('title'));
+$desc         = trim((string) get_sub_field('description'));
 $cities_field = get_sub_field('cities');
+
+$featured_list = [];
+if (!empty($cities_field) && is_array($cities_field)) {
+    foreach ($cities_field as $c) {
+        $pid = is_object($c) ? (int) $c->ID : (int) $c;
+        if ($pid > 0) {
+            $featured_list[] = $pid;
+        }
+    }
+}
+
+if (count($featured_list) < 6) {
+    $additional = get_posts([
+        'post_type'      => 'city',
+        'posts_per_page' => 6 - count($featured_list),
+        'post__not_in'   => $featured_list,
+        'orderby'        => 'menu_order',
+        'order'          => 'ASC',
+    ]);
+    foreach ($additional as $add_p) {
+        $featured_list[] = $add_p->ID;
+    }
+}
+
+$all_cities = get_posts([
+    'post_type'      => 'city',
+    'posts_per_page' => 18,
+    'post__not_in'   => $featured_list,
+    'orderby'        => 'menu_order',
+    'order'          => 'ASC',
+]);
+
+if ($tag === '' && $heading === '' && $desc === '' && !$featured_list && !$all_cities) {
+    return;
+}
 ?>
-<section class="section-padding bg-gradient-to-b from-primary-softer via-primary-softer to-primary-softer bg-pattern-dots border-t border-border relative isolate overflow-hidden" data-testid="city-spotlight">
-    <div class="container-custom relative z-10">
-        <!-- Section Header -->
-        <div class="text-center max-w-3xl mx-auto mb-10 md:mb-12">
-            <span class="inline-flex items-center gap-2 bg-primary-soft text-ink border border-border text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-3 shadow-xs">
-                <span class="w-2 h-2 rounded-full bg-primary animate-pulse-subtle"></span>
-                <?= esc_html($tag) ?>
-            </span>
-            <h2 class="font-heading text-2xl md:text-4xl font-bold text-ink tracking-normal mb-3">
-                <?= esc_html($heading) ?>
-            </h2>
-            <p class="text-sm md:text-base text-muted-foreground max-w-xl mx-auto leading-relaxed">
-                <?= esc_html($desc) ?>
-            </p>
-        </div>
+<section class="kmg-section kmg-section-tint border-t border-border" data-testid="city-spotlight">
+    <div class="kmg-container">
+        <?php kmg_section_head([
+            'eyebrow' => $tag,
+            'title'   => $heading,
+            'lead'    => $desc,
+        ]); ?>
 
-        <!-- Featured Cities Grid -->
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-10">
-            <?php 
-            $featured_list = [];
-            if (!empty($cities_field) && is_array($cities_field)) {
-                foreach ($cities_field as $c) {
-                    $pid = is_object($c) ? $c->ID : $c;
-                    $featured_list[] = $pid;
-                }
-            }
-
-            // If less than 6 featured, fetch more cities to make a complete vibrant grid
-            if (count($featured_list) < 6) {
-                $additional = get_posts([
-                    'post_type'      => 'city',
-                    'posts_per_page' => 6 - count($featured_list),
-                    'post__not_in'   => $featured_list,
-                    'orderby'        => 'menu_order',
-                    'order'          => 'ASC'
-                ]);
-                foreach ($additional as $add_p) {
-                    $featured_list[] = $add_p->ID;
-                }
-            }
-
-            if (!empty($featured_list)):
-                foreach ($featured_list as $city_id):
+        <?php if ($featured_list) : ?>
+            <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                <?php foreach ($featured_list as $city_id) :
                     $city_post = get_post($city_id);
-                    if (!$city_post) continue;
-
-                    $days = get_post_meta($city_id, 'delivery_days', true) ?: '2-4';
-                    $region = get_post_meta($city_id, 'region', true) ?: 'Australia';
-                    $city_name = get_post_meta($city_id, 'city_name', true);
-                    if (!$city_name) {
-                        $city_name = str_replace(['Armodafinil Delivery to ', 'Buy Modafinil in ', 'Buy Modafinil '], '', $city_post->post_title);
+                    if (!$city_post) {
+                        continue;
                     }
+                    $days      = trim((string) get_post_meta($city_id, 'delivery_days', true));
+                    $region    = trim((string) get_post_meta($city_id, 'region', true));
+                    $city_name = trim((string) get_post_meta($city_id, 'city_name', true)) ?: $city_post->post_title;
                     $permalink = get_permalink($city_id);
-            ?>
-            <a href="<?= esc_url($permalink) ?>" class="group flex items-center justify-between gap-4 bg-white border border-border hover:border-primary rounded-2xl p-5 hover:shadow-none hover:-translate-y-1.5 transition-all duration-300 ease-out shadow-xs">
-                <div class="flex items-center gap-3.5 min-w-0">
-                    <!-- Colorful Location Pin Icon -->
-                    <div class="w-12 h-12 rounded-xl bg-primary-soft border border-border flex items-center justify-center shrink-0 shadow-inner transform transition-transform duration-300 group-hover:scale-110">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" class="w-6 h-6" fill="none" aria-hidden="true">
-                            <ellipse cx="16" cy="28" rx="8" ry="2" fill="#1a1030" fill-opacity="0.15" />
-                            <path d="M16 3C10.477 3 6 7.477 6 13C6 19.5 16 29 16 29C16 29 26 19.5 26 13C26 7.477 21.523 3 16 3Z" fill="#1a1030" />
-                            <path d="M16 5C11.582 5 8 8.582 8 13C8 18.2 16 26.5 16 26.5C16 26.5 24 18.2 24 13C24 8.582 20.418 5 16 5Z" fill="#6b2bd9" />
-                            <circle cx="16" cy="13" r="4.5" fill="#6b2bd9" />
-                            <circle cx="16" cy="13" r="2.5" fill="#FFFFFF" />
-                        </svg>
-                    </div>
-                    <div class="truncate">
-                        <h3 class="font-heading font-bold text-ink text-base md:text-[17px] group-hover:text-ink transition-colors truncate">
-                            <?= esc_html($city_name) ?>
-                        </h3>
-                        <p class="text-xs text-muted-foreground flex items-center gap-1.5 mt-0.5">
-                            <span class="font-semibold text-muted-foreground"><?= esc_html($region) ?></span>
-                            <span class="text-slate-300">&middot;</span>
-                            <span class="inline-flex items-center gap-1 font-bold text-success bg-success-soft px-2 py-0.5 rounded-full text-[10px]">
-                                <span class="w-1.5 h-1.5 rounded-full bg-success"></span>
-                                <?= esc_html($days) ?> days
+                    ?>
+                    <a href="<?php echo esc_url($permalink); ?>" class="group flex items-center justify-between gap-4 rounded-2xl border border-border bg-white p-5 transition-all duration-200 hover:-translate-y-1 hover:border-primary">
+                        <div class="flex min-w-0 items-center gap-3.5">
+                            <span class="kmg-icon !h-12 !w-12 !rounded-xl" aria-hidden="true">
+                                <?php echo waklert_render_card_icon(['icon_preset' => 'australia_delivery', 'size_class' => 'h-6 w-6']); ?>
                             </span>
-                        </p>
-                    </div>
-                </div>
-                <!-- Animated Chevron -->
-                <div class="w-8 h-8 rounded-full bg-muted group-hover:bg-primary group-hover:text-white flex items-center justify-center shrink-0 text-muted-foreground transition-colors duration-300">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 transform transition-transform duration-300 group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
-                </div>
-            </a>
-            <?php 
-                endforeach;
-            endif; 
-            ?>
-        </div>
-
-        <!-- Regional & Remote Towns Pill Grid -->
-        <div class="text-center pt-2">
-            <span class="inline-block text-xs font-bold uppercase tracking-wider text-muted-foreground mb-3">All Australian Metro & Regional Areas Covered</span>
-            <div class="flex flex-wrap justify-center gap-2 max-w-4xl mx-auto">
-                <?php 
-                $all_cities = get_posts([
-                    'post_type'      => 'city',
-                    'posts_per_page' => 18,
-                    'post__not_in'   => $featured_list,
-                    'orderby'        => 'menu_order',
-                    'order'          => 'ASC'
-                ]);
-                foreach($all_cities as $c):
-                    $city_name = get_post_meta($c->ID, 'city_name', true);
-                    if (!$city_name) {
-                        $city_name = str_replace(['Armodafinil Delivery to ', 'Buy Modafinil in ', 'Buy Modafinil '], '', $c->post_title);
-                    }
-                ?>
-                <a href="<?= get_permalink($c->ID) ?>" class="text-xs border border-border bg-white text-muted-foreground font-bold px-3.5 py-1.5 rounded-full hover:bg-primary hover:text-white hover:border-primary transition-all duration-200 shadow-2xs hover:-translate-y-0.5">
-                    <?= esc_html($city_name) ?> <?= kmg_glyph('check', 'inline h-4 w-4 text-primary') ?>
-                </a>
+                            <div class="min-w-0">
+                                <h3 class="truncate font-heading text-lg font-bold text-ink"><?php echo esc_html($city_name); ?></h3>
+                                <?php if ($region !== '' || $days !== '') : ?>
+                                    <p class="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
+                                        <?php if ($region !== '') : ?><span class="font-semibold"><?php echo esc_html($region); ?></span><?php endif; ?>
+                                        <?php if ($region !== '' && $days !== '') : ?><span aria-hidden="true">&middot;</span><?php endif; ?>
+                                        <?php if ($days !== '') : ?>
+                                            <span class="inline-flex items-center gap-1 rounded-full bg-success-soft px-2 py-0.5 text-[11px] font-bold text-success">
+                                                <span class="h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                                                <?php echo esc_html($days); ?>
+                                            </span>
+                                        <?php endif; ?>
+                                    </p>
+                                <?php endif; ?>
+                            </div>
+                        </div>
+                        <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary transition-colors group-hover:bg-primary group-hover:text-white" aria-hidden="true">
+                            <?php echo kmg_glyph('chevron-right', 'h-4 w-4'); ?>
+                        </span>
+                    </a>
                 <?php endforeach; ?>
-                <span class="text-xs border border-border bg-primary-soft text-primary font-bold px-3.5 py-1.5 rounded-full shadow-2xs">
-                    + Australia-wide Regional & Remote PO Boxes
-                </span>
             </div>
-        </div>
+        <?php endif; ?>
+
+        <?php if ($all_cities) : ?>
+            <div class="mt-10 flex max-w-4xl flex-wrap justify-center gap-2 mx-auto">
+                <?php foreach ($all_cities as $c) :
+                    $city_name = trim((string) get_post_meta($c->ID, 'city_name', true)) ?: $c->post_title;
+                    ?>
+                    <a href="<?php echo esc_url(get_permalink($c->ID)); ?>" class="kmg-chip kmg-chip-outline">
+                        <?php echo esc_html($city_name); ?>
+                    </a>
+                <?php endforeach; ?>
+            </div>
+        <?php endif; ?>
     </div>
 </section>
